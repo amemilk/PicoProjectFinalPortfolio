@@ -16,7 +16,7 @@
       --text: #e6edf3;
       --muted: #9aa4b2;
       --wood: #c58b52;
-      --wood-dim: rgba(197, 139, 82, 0.14);
+      --wood-dim: rgba(197, 139, 82, 0.16);
       --emerald: #4ade80;
       --emerald-dim: rgba(74, 222, 128, 0.12);
       --amber: #f59e0b;
@@ -464,6 +464,11 @@
       transition: all 0.15s ease;
     }
 
+    .toggle-btn:hover {
+      border-color: #4b5563;
+      color: var(--text);
+    }
+
     .toggle-btn.active {
       background: var(--wood-dim);
       color: var(--wood);
@@ -636,7 +641,7 @@
       border-radius: 4px;
     }
 
-    /* Code Viewer */
+    /* Code Viewer & Prominent Script Switcher */
     .code-note {
       font-size: 0.85rem;
       color: var(--muted);
@@ -645,14 +650,135 @@
       border-left: 3px solid var(--wood);
       border-radius: 8px;
       padding: 0.7rem 0.95rem;
-      margin-bottom: 0.95rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .script-switcher-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .switcher-prompt {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .code-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 0.65rem;
+      width: 100%;
+    }
+
+    .code-tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid #3c4654;
+      border-bottom: 3px solid #2b323d;
+      color: #c8d1dc;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .code-tab:hover {
+      background: #222831;
+      border-color: var(--wood);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .code-tab:active {
+      transform: translateY(1px);
+    }
+
+    .code-tab.active {
+      background: linear-gradient(180deg, rgba(197, 139, 82, 0.22), rgba(197, 139, 82, 0.09));
+      border-color: var(--wood);
+      border-bottom-color: var(--wood);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(197, 139, 82, 0.35), 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+
+    .tab-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .tab-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4b5563;
+      border: 2px solid #6b7280;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .code-tab.active .tab-dot {
+      background: var(--emerald);
+      border-color: rgba(74, 222, 128, 0.5);
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.75);
+    }
+
+    .tab-file {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: inherit;
+    }
+
+    .tab-desc {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    .code-tab.active .tab-desc {
+      color: #d6dde6;
+    }
+
+    .tab-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      background: rgba(17, 19, 21, 0.65);
+      border: 1px solid #39424f;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .code-tab.active .tab-pill {
+      background: var(--wood);
+      border-color: var(--wood);
+      color: #111315;
+      font-weight: 600;
     }
 
     .code-shell {
-      background: #0d1014;
-      border: 1px solid var(--border);
+      background: #0b0e14;
+      border: 1px solid #2c3542;
       border-radius: 12px;
       overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     .code-header {
@@ -661,65 +787,103 @@
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
-      padding: 0.65rem 0.9rem;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1rem;
+      background: #161b22;
+      border-bottom: 1px solid #262e3a;
     }
 
-    .code-tabs {
+    .editor-meta {
       display: flex;
-      gap: 0.45rem;
+      align-items: center;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
-    .code-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.82rem;
-      padding: 0.4rem 0.75rem;
-      border-radius: 6px;
-      cursor: pointer;
+    .window-dots {
+      display: inline-flex;
+      gap: 0.38rem;
+      margin-right: 0.25rem;
     }
 
-    .code-tab.active {
-      background: #0d1014;
-      color: var(--text);
-      border-color: var(--border);
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-red { background: #ef4444; opacity: 0.85; }
+    .dot-yellow { background: #f59e0b; opacity: 0.85; }
+    .dot-green { background: #22c55e; opacity: 0.85; }
+
+    .active-filename {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #f0f6fc;
+    }
+
+    .line-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: #7d8590;
     }
 
     .code-actions {
       display: flex;
       align-items: center;
       gap: 0.65rem;
+      flex-wrap: wrap;
     }
 
     .copy-btn {
       font-family: "JetBrains Mono", monospace;
       font-size: 0.78rem;
-      padding: 0.35rem 0.7rem;
+      font-weight: 600;
+      padding: 0.38rem 0.78rem;
       border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      border: 1px solid #3c4654;
+      background: #21262d;
+      color: #e6edf3;
       cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
 
     .copy-btn:hover {
       border-color: var(--wood);
       color: var(--wood);
+      background: #282f38;
     }
 
     pre {
       margin: 0;
-      padding: 1.1rem 1.2rem;
+      padding: 0.95rem 0;
       overflow-x: auto;
-      max-height: 520px;
+      max-height: 540px;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.81rem;
-      line-height: 1.55;
-      color: #d6dde6;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: #d8dee9;
+      background: #0b0e14;
+    }
+
+    pre::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    pre::-webkit-scrollbar-track {
+      background: #0b0e14;
+    }
+
+    pre::-webkit-scrollbar-thumb {
+      background: #29313d;
+      border-radius: 6px;
+      border: 2px solid #0b0e14;
+    }
+
+    pre::-webkit-scrollbar-thumb:hover {
+      background: #3d4859;
     }
 
     pre code {
@@ -727,7 +891,44 @@
       padding: 0;
       font-size: inherit;
       color: inherit;
+      display: block;
+      counter-reset: line;
+      min-width: max-content;
     }
+
+    .code-line {
+      display: block;
+      padding: 0 1.25rem 0 0;
+      min-height: 1.6em;
+    }
+
+    .code-line:hover {
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .code-line::before {
+      counter-increment: line;
+      content: counter(line);
+      display: inline-block;
+      width: 3.3rem;
+      padding-right: 0.9rem;
+      margin-right: 1rem;
+      text-align: right;
+      color: #4b5563;
+      border-right: 1px solid #1d2430;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Python Syntax Highlighting Palette */
+    .tok-comment { color: #6c7a89; font-style: italic; }
+    .tok-string  { color: #a5d6a7; }
+    .tok-keyword { color: #c792ea; font-weight: 500; }
+    .tok-bool    { color: #ff9e64; font-weight: 500; }
+    .tok-number  { color: #f78c6c; }
+    .tok-builtin { color: #4fd6be; }
+    .tok-const   { color: #e5c07b; }
+    .tok-func    { color: #82aaff; }
 
     .hidden {
       display: none !important;
@@ -853,7 +1054,8 @@
       .hero,
       .grid-2,
       .grid-3,
-      .sim-grid {
+      .sim-grid,
+      .code-tabs {
         grid-template-columns: 1fr;
       }
 
@@ -1321,18 +1523,50 @@
     <section id="code">
       <h2>Source Code</h2>
       <p>
-        Switch between the Raspberry Pi Pico MicroPython runtime (<code>PicoProject.py</code>) and the desktop MIDI-to-binary conversion utility (<code>MIDI_Parser.py</code>).
+        Click either script button below to switch between the Raspberry Pi Pico MicroPython runtime and the desktop MIDI-to-binary converter.
       </p>
 
       <div class="code-note">
         <strong>Final Production Note:</strong> Our final submitted <code>main.py</code> stayed on the Raspberry Pi Pico we turned in. Compared to the backup below, it included the third black disc's RFID UID mapped to <em>Gummy Bear</em> (blocked) and the <em>Minecraft Theme</em> (clear), and ran without any high-note damper.
       </div>
 
+      <div class="script-switcher-bar">
+        <span class="switcher-prompt">Click a script to view its code:</span>
+        <div class="code-tabs" role="tablist" aria-label="Source code files">
+          <button class="code-tab active" type="button" role="tab" aria-selected="true" data-tab="pico">
+            <span class="tab-left">
+              <span class="tab-dot" aria-hidden="true"></span>
+              <span>
+                <span class="tab-file">PicoProject.py</span>
+                <span class="tab-desc">Raspberry Pi Pico MicroPython Firmware</span>
+              </span>
+            </span>
+            <span class="tab-pill">Viewing</span>
+          </button>
+
+          <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="parser">
+            <span class="tab-left">
+              <span class="tab-dot" aria-hidden="true"></span>
+              <span>
+                <span class="tab-file">MIDI_Parser.py</span>
+                <span class="tab-desc">Desktop MIDI-to-Binary Converter</span>
+              </span>
+            </span>
+            <span class="tab-pill">Click to View</span>
+          </button>
+        </div>
+      </div>
+
       <div class="code-shell">
         <div class="code-header">
-          <div class="code-tabs" role="tablist">
-            <button class="code-tab active" type="button" data-tab="pico">PicoProject.py (MicroPython)</button>
-            <button class="code-tab" type="button" data-tab="parser">MIDI_Parser.py (Desktop Python)</button>
+          <div class="editor-meta">
+            <span class="window-dots" aria-hidden="true">
+              <span class="dot-red"></span>
+              <span class="dot-yellow"></span>
+              <span class="dot-green"></span>
+            </span>
+            <span class="active-filename" id="active-filename">PicoProject.py</span>
+            <span class="line-count" id="line-count"></span>
           </div>
           <div class="code-actions">
             <span class="badge badge-amber" id="code-authorship">Human + AI Assisted</span>
@@ -1340,7 +1574,7 @@
           </div>
         </div>
 
-        <pre id="panel-pico"><code>from machine import Pin, PWM, Timer
+        <pre id="panel-pico"><code class="code-block">from machine import Pin, PWM, Timer
 from RFID_SENSOR_REAL import MFRC522
 import time
 import struct #Converts between Python values and binary data
@@ -1365,7 +1599,7 @@ Songs = { # RFID = Disk. Each Disk holds 2 songs based on Obstacle Avoidance Mod
     "8853d6df" : ("Mary Had a Little Lamb_table.bin", "Jingle bells_table.bin"),
     "88538be5" : ("Beethoven - Fur Elise.mid_table.bin", "Twinkle Twinkle Little Star (MIDI Version)_table.bin"),
     # 3rd disc (Black Disc #2) mapped on turned-in Pico main.py:
-    # "&lt;UID_ON_PICO&gt;" : ("Gummy Bear_table.bin", "Minecraft Theme_table.bin"),
+    # "&lt;UID_ON_PICO&gt;" : ("Gummy Bear Song MIDI_table.bin", "C418 - Sweden (Minecraft Main Theme)a (midi by Carlo Prato) (www.cprato.com).mid_table.bin"),
          }
 
 def update_buzzers(timer): #Pico timer automatically passes 1 argument so this is needed.
@@ -1496,7 +1730,7 @@ while True:
             last = None
             end_song()</code></pre>
 
-        <pre id="panel-parser" class="hidden"><code>import os
+        <pre id="panel-parser" class="hidden"><code class="code-block">import os
 import struct
 import tkinter as tk
 from tkinter import filedialog
@@ -1871,8 +2105,8 @@ if __name__ == "__main__":
       disc3: {
         uid: "Stored on turned-in Pico (final main.py)",
         tracks: [
-          { file: "Gummy Bear_table.bin", title: "Gummy Bear" },
-          { file: "Minecraft Theme_table.bin", title: "Minecraft Theme" }
+          { file: "Gummy Bear Song MIDI_table.bin", title: "Gummy Bear" },
+          { file: "C418 - Sweden (Minecraft Main Theme)a (midi by Carlo Prato) (www.cprato.com).mid_table.bin", title: "Minecraft Theme (C418 — Sweden)" }
         ]
       }
     };
@@ -1912,29 +2146,109 @@ if __name__ == "__main__":
       });
     });
 
-    // 2. Code Tabs & Copy Button
+    // 2. Python Syntax Highlighter & Line Numbers
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function highlightPythonLine(line) {
+      if (!line) return " ";
+      const tokenRegex = /(#[^\n]*)|([fFrRbBuU]?"(?:\\.|[^"\\])*"|[fFrRbBuU]?'(?:\\.|[^'\\])*')|\b(from|import|def|if|elif|else|for|in|while|return|break|continue|global|nonlocal|not|and|or|is|with|as|pass|lambda|try|except|finally|class|yield)\b|\b(None|True|False)\b|\b(0x[0-9a-fA-F]+|\d+(?:\.\d+)?)\b|\b(int|len|range|print|open|hex|round|max|min|set|sorted|hasattr|enumerate|Pin|PWM|Timer|MFRC522|struct|time|os|mido|tk|filedialog)\b|\b([A-Z][A-Z0-9_]{2,})\b|\b([a-zA-Z_][a-zA-Z0-9_]*)(?=\s*\()/g;
+
+      let result = "";
+      let lastIndex = 0;
+      let match;
+
+      while ((match = tokenRegex.exec(line)) !== null) {
+        if (match.index > lastIndex) {
+          result += escapeHtml(line.slice(lastIndex, match.index));
+        }
+        const text = escapeHtml(match[0]);
+        if (match[1]) {
+          result += `<span class="tok-comment">${text}</span>`;
+        } else if (match[2]) {
+          result += `<span class="tok-string">${text}</span>`;
+        } else if (match[3]) {
+          result += `<span class="tok-keyword">${text}</span>`;
+        } else if (match[4]) {
+          result += `<span class="tok-bool">${text}</span>`;
+        } else if (match[5]) {
+          result += `<span class="tok-number">${text}</span>`;
+        } else if (match[6]) {
+          result += `<span class="tok-builtin">${text}</span>`;
+        } else if (match[7]) {
+          result += `<span class="tok-const">${text}</span>`;
+        } else if (match[8]) {
+          result += `<span class="tok-func">${text}</span>`;
+        }
+        lastIndex = tokenRegex.lastIndex;
+      }
+
+      if (lastIndex < line.length) {
+        result += escapeHtml(line.slice(lastIndex));
+      }
+      return result;
+    }
+
+    const lineCounts = {};
+    document.querySelectorAll(".code-block").forEach((codeEl) => {
+      const raw = codeEl.textContent.replace(/\r\n/g, "\n");
+      codeEl.dataset.raw = raw;
+      const lines = raw.split("\n");
+      const panelId = codeEl.closest("pre").id;
+      lineCounts[panelId] = lines.length;
+      codeEl.innerHTML = lines
+        .map((line) => `<span class="code-line">${highlightPythonLine(line)}</span>`)
+        .join("");
+    });
+
+    // 3. Code Tabs & Copy Button
     const tabs = document.querySelectorAll(".code-tab");
     const panelPico = document.getElementById("panel-pico");
     const panelParser = document.getElementById("panel-parser");
     const authorshipBadge = document.getElementById("code-authorship");
+    const activeFilename = document.getElementById("active-filename");
+    const lineCountEl = document.getElementById("line-count");
     const copyBtn = document.getElementById("copy-code-btn");
     let activeTab = "pico";
 
+    function updateCodeMeta() {
+      if (activeTab === "pico") {
+        activeFilename.textContent = "PicoProject.py";
+        lineCountEl.textContent = `${lineCounts["panel-pico"]} lines`;
+        authorshipBadge.textContent = "Human + AI Assisted";
+      } else {
+        activeFilename.textContent = "MIDI_Parser.py";
+        lineCountEl.textContent = `${lineCounts["panel-parser"]} lines`;
+        authorshipBadge.textContent = "AI Generated";
+      }
+    }
+
+    updateCodeMeta();
+
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        tabs.forEach((t) => t.classList.remove("active"));
+        tabs.forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+          t.querySelector(".tab-pill").textContent = "Click to View";
+        });
         tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        tab.querySelector(".tab-pill").textContent = "Viewing";
         activeTab = tab.dataset.tab;
 
         if (activeTab === "pico") {
           panelPico.classList.remove("hidden");
           panelParser.classList.add("hidden");
-          authorshipBadge.textContent = "Human + AI Assisted";
         } else {
           panelPico.classList.add("hidden");
           panelParser.classList.remove("hidden");
-          authorshipBadge.textContent = "AI Generated";
         }
+        updateCodeMeta();
       });
     });
 
@@ -1943,7 +2257,7 @@ if __name__ == "__main__":
         ? panelPico.querySelector("code")
         : panelParser.querySelector("code");
       try {
-        await navigator.clipboard.writeText(codeEl.textContent);
+        await navigator.clipboard.writeText(codeEl.dataset.raw || codeEl.textContent);
         copyBtn.textContent = "Copied!";
         setTimeout(() => { copyBtn.textContent = "Copy Code"; }, 1600);
       } catch {
@@ -1952,7 +2266,7 @@ if __name__ == "__main__":
       }
     });
 
-    // 3. AutoCAD Image Auto-Swap (keeps placeholder visible until MNE_Project_AutoCAD_Pic.png loads)
+    // 4. AutoCAD Image Auto-Swap (keeps placeholder visible until MNE_Project_AutoCAD_Pic.png loads)
     const autocadImg = document.getElementById("autocad-img");
     const autocadPlaceholder = document.getElementById("autocad-placeholder");
 
@@ -1973,7 +2287,7 @@ if __name__ == "__main__":
       showAutocadImage();
     }
 
-    // 4. Image Lightbox
+    // 5. Image Lightbox
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
     const lightboxCaption = document.getElementById("lightbox-caption");
