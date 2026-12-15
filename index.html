@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minecraft JukeBox | Group MNE — GE1501 Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111315;
+      --surface: #181b1f;
+      --surface-2: #20252b;
+      --border: #2c333b;
+      --text: #e6edf3;
+      --muted: #9aa4b2;
+      --wood: #c58b52;
+      --wood-dim: rgba(197, 139, 82, 0.14);
+      --emerald: #4ade80;
+      --emerald-dim: rgba(74, 222, 128, 0.12);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --radius: 10px;
+      --max-w: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(17, 19, 21, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+      font-family: "Silkscreen", monospace;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
+
+    .pixel-icon {
+      width: 22px;
+      height: 22px;
+      background:
+        linear-gradient(90deg, #5e3b1f 0 25%, #8f5c30 25% 75%, #5e3b1f 75% 100%),
+        #5e3b1f;
+      border: 2px solid #2b1a0e;
+      box-shadow: inset 0 0 0 2px #a96d38;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .pixel-icon::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      top: 7px;
+      height: 4px;
+      background: #111315;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--wood);
+    }
+
+    /* Layout */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    section {
+      margin-bottom: 4rem;
+      scroll-margin-top: 4.5rem;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.25;
+      color: #f4f7fa;
+    }
+
+    h1 {
+      font-family: "Silkscreen", monospace;
+      font-size: clamp(1.75rem, 4vw, 2.55rem);
+      margin-bottom: 0.85rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: var(--wood);
+      flex-shrink: 0;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: #c5ced9;
+      max-width: 66ch;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .course-tag {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--wood);
+      background: var(--wood-dim);
+      border: 1px solid rgba(197, 139, 82, 0.35);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin: 1.35rem 0 1.5rem;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.8rem 0.9rem;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: block;
+    }
+
+    .stat-value {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 0.15rem;
+      display: block;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--wood);
+      color: #111315;
+    }
+
+    .btn-primary:hover {
+      background: #d69c63;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--wood);
+      color: var(--wood);
+    }
+
+    .hero-media {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .hero-caption {
+      padding: 0.75rem 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .card-muted {
+      background: var(--surface-2);
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.73rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+
+    .badge-emerald {
+      color: var(--emerald);
+      background: var(--emerald-dim);
+      border-color: rgba(74, 222, 128, 0.3);
+    }
+
+    .badge-amber {
+      color: var(--amber);
+      background: var(--amber-dim);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    /* Interactive Disc-Flip Logic Widget */
+    .sim-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1.25rem;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1.25rem;
+      align-items: center;
+      margin-top: 0.85rem;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .toggle-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 0.55rem 0.8rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--wood-dim);
+      color: var(--wood);
+      border-color: var(--wood);
+    }
+
+    .sim-output {
+      background: #0c0e10;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84rem;
+      line-height: 1.7;
+    }
+
+    .sim-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px dashed #22272e;
+      padding: 0.25rem 0;
+    }
+
+    .sim-row:last-child {
+      border-bottom: none;
+    }
+
+    .sim-key {
+      color: var(--muted);
+    }
+
+    .sim-val {
+      color: var(--emerald);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    /* Videos */
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-card video {
+      width: 100%;
+      max-height: 440px;
+      background: #000;
+      display: block;
+    }
+
+    .video-info {
+      padding: 1rem 1.15rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .gallery-item:hover {
+      border-color: var(--wood);
+      transform: translateY(-2px);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 0.7rem 0.85rem;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .gallery-caption strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.88rem;
+      margin-bottom: 0.15rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.75rem 0.95rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: #d7dfe8;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84em;
+      background: var(--surface-2);
+      color: #e6edf3;
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+    }
+
+    /* Code Viewer */
+    .code-shell {
+      background: #0d1014;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.65rem 0.9rem;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .code-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .code-tab.active {
+      background: #0d1014;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .code-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .copy-btn {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--wood);
+      color: var(--wood);
+    }
+
+    pre {
+      margin: 0;
+      padding: 1.1rem 1.2rem;
+      overflow-x: auto;
+      max-height: 520px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.81rem;
+      line-height: 1.55;
+      color: #d6dde6;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .timeline-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--wood);
+      border-radius: 8px;
+      padding: 0.95rem 1.15rem;
+    }
+
+    .timeline-week {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--wood);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    /* AI Disclaimer */
+    .ai-notice {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), rgba(24, 27, 31, 0.95));
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 12px;
+      padding: 1.35rem 1.45rem;
+    }
+
+    .ai-notice h2 {
+      color: #fbbf24;
+      margin-bottom: 0.65rem;
+    }
+
+    .ai-notice h2::before {
+      background: #fbbf24;
+    }
+
+    .ai-list {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .ai-list li {
+      background: rgba(17, 19, 21, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      color: #d3dbe4;
+      font-size: 0.92rem;
+    }
+
+    .ai-list strong {
+      color: #f8fafc;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.25rem 2.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 12, 0.92);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 960px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .lightbox-caption {
+      margin-top: 0.75rem;
+      color: #d7dfe8;
+      font-size: 0.92rem;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1rem;
+      right: 1.25rem;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 820px) {
+      .hero,
+      .grid-2,
+      .grid-3,
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-meta {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .hero-media img {
+        height: 280px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="pixel-icon" aria-hidden="true"></span>
+        <span>MINECRAFT JUKEBOX</span>
+      </a>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#demos">Demos</a>
+        <a href="#gallery">Build Gallery</a>
+        <a href="#code">Code</a>
+        <a href="#process">Design Log</a>
+        <a href="#ai-disclaimer">AI Disclosure</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="course-tag">GE1501 Cornerstone of Engineering 1 &bull; Section 304 &bull; Group MNE</span>
+        <h1>Minecraft JukeBox</h1>
+        <p class="lead">
+          A physical Minecraft jukebox powered by a Raspberry Pi Pico. Insert a 3D-printed pixel music disc to play 3-voice polyphonic melodies through passive buzzers, or flip the same disc around to trigger a second song using an infrared obstacle avoidance sensor.
+        </p>
+
+        <div class="hero-meta">
+          <div class="stat-box">
+            <span class="stat-label">Microcontroller</span>
+            <span class="stat-value">RP2040 Pico</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Audio Output</span>
+            <span class="stat-value">3x Passive Buzzer</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Song Encoding</span>
+            <span class="stat-value">RFID + IR Flip</span>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#demos">Watch Live Demos</a>
+          <a class="btn btn-secondary" href="#code">Inspect Source Code</a>
+          <a class="btn btn-secondary" href="#ai-disclaimer">AI Disclosure</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img
+          src="IMG_20261208_102420_697.jpg"
+          alt="Finished Minecraft Jukebox with white 3D-printed disc inserted in top slot"
+          data-lightbox="Finished Minecraft Jukebox enclosure with the white 3D-printed disc inserted in the top slot and the black disc beside it."
+        />
+        <div class="hero-caption">
+          Final 6.5&Prime; &times; 6.5&Prime; laser-cut enclosure with 3D-printed dual-sided RFID discs.
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview & Team -->
+    <section id="overview">
+      <h2>Project Overview &amp; Team</h2>
+      <p>
+        Our goal was to bring virtual game music into physical hardware by converting standard MIDI files into compact binary tables that a Raspberry Pi Pico can stream in real time across three passive buzzers. Each physical disc contains one RFID tag; pairing the RFID reader with an IR obstacle avoidance sensor doubles the track capacity of every disc without needing extra tags.
+      </p>
+
+      <div class="grid-3" style="margin-top: 1.25rem;">
+        <div class="card">
+          <span class="badge badge-emerald">Software &amp; Logic</span>
+          <h3 style="margin-top: 0.6rem;">Nate Cheng</h3>
+          <p style="margin-bottom: 0;">
+            Raspberry Pi Pico MicroPython firmware, non-blocking 3-buzzer playback timer, RFID/IR state polling, and MIDI-to-binary song pipeline.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge">CAD &amp; Physical Design</span>
+          <h3 style="margin-top: 0.6rem;">Mary Nassour</h3>
+          <p style="margin-bottom: 0;">
+            AutoCAD enclosure layout, laser-cut box sizing, 3D-printed pixel music discs, acoustic vent cutouts, and pixel-art exterior finishing.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge">Electronics &amp; Assembly</span>
+          <h3 style="margin-top: 0.6rem;">Ethan Catindig</h3>
+          <p style="margin-bottom: 0;">
+            Breadboard wiring, component soldering, MFRC522 SPI connections, IR sensor integration, and internal mounting inside the enclosure.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+      <h2>System Architecture &amp; Hardware</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Dual-Song Disc Detection</h3>
+          <p>
+            The Pico polls the <strong>MFRC522 RFID reader</strong> every <code>100 ms</code> over SPI. Once a disc UID is read, the firmware immediately checks the digital output of the <strong>IR Obstacle Avoidance module</strong> on <code>GP28</code>.
+          </p>
+          <p style="margin-bottom: 0;">
+            Because the IR sensor reads <code>1</code> when clear and <code>0</code> when blocked by the disc geometry, each UID maps to a 2-element tuple of <code>.bin</code> files—letting a single disc hold two distinct tracks depending on which way it is inserted. Removing the disc triggers two consecutive missed reads (<code>MISS_LIMIT = 2</code>) and cleanly stops playback.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>2. 3-Voice Polyphonic Binary Playback</h3>
+          <p>
+            A desktop script (<code>MIDI_Parser.py</code>) uses <code>mido</code> to cap any MIDI file to 3 simultaneous voices (bass, melody, newest middle voice), drops percussion (channel 9), inserts a <code>15 ms</code> retrigger gap for repeated notes, and packs each note into a 7-byte little-endian struct (<code>&lt;BHHH</code>): <code>buzzer_id</code>, <code>wait_ms</code>, <code>duration_ms</code>, and <code>frequency_hz</code>.
+          </p>
+          <p style="margin-bottom: 0;">
+            On the Pico, the main loop schedules note starts using <code>time.ticks_ms()</code> while a <code>5 ms</code> hardware <code>Timer</code> counts down active note durations. Notes above <code>400 Hz</code> apply squared duty-cycle scaling to keep high pitches from overpowering the lower voices.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Disc Flip Logic Preview -->
+      <div class="sim-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <div>
+            <h3 style="margin-bottom: 0.15rem;">Interactive Track Mapping Preview</h3>
+            <p style="margin-bottom: 0; font-size: 0.88rem;">
+              Select a disc and flip its orientation to see how <code>PicoProject.py</code> resolves the binary song file.
+            </p>
+          </div>
+          <span class="badge">Live Firmware Mapping</span>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-controls">
+            <div>
+              <span class="stat-label" style="margin-bottom: 0.35rem;">Select 3D-Printed Disc</span>
+              <div class="toggle-group">
+                <button class="toggle-btn active" type="button" data-disc="8853d6df">White Disc (8853d6df)</button>
+                <button class="toggle-btn" type="button" data-disc="88538be5">Black Disc (88538be5)</button>
+              </div>
+            </div>
+            <div>
+              <span class="stat-label" style="margin-bottom: 0.35rem;">Disc Orientation (IR Sensor on GP28)</span>
+              <div class="toggle-group">
+                <button class="toggle-btn active" type="button" data-side="0">Side A &mdash; Blocked (0)</button>
+                <button class="toggle-btn" type="button" data-side="1">Side B &mdash; Clear (1)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-output" aria-live="polite">
+            <div class="sim-row">
+              <span class="sim-key">RFID UID</span>
+              <span class="sim-val" id="out-uid">8853d6df</span>
+            </div>
+            <div class="sim-row">
+              <span class="sim-key">ObstacleAvoid.value()</span>
+              <span class="sim-val" id="out-ir">0 (Obstacle Detected)</span>
+            </div>
+            <div class="sim-row">
+              <span class="sim-key">Resolved .bin File</span>
+              <span class="sim-val" id="out-file">Mary Had a Little Lamb_table.bin</span>
+            </div>
+            <div class="sim-row">
+              <span class="sim-key">Now Playing</span>
+              <span class="sim-val" id="out-title">Mary Had a Little Lamb</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pinout Table -->
+      <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">Hardware Pinout &amp; Components</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Qty</th>
+              <th>Raspberry Pi Pico Pins</th>
+              <th>Role in System</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Raspberry Pi Pico</strong></td>
+              <td>1</td>
+              <td>USB 5V Power (Battery Bank)</td>
+              <td>Streams <code>.bin</code> note tables, runs 5 ms buzzer timer, and polls sensors</td>
+            </tr>
+            <tr>
+              <td><strong>Passive Buzzers</strong></td>
+              <td>3</td>
+              <td><code>GP6</code>, <code>GP8</code>, <code>GP10</code> (PWM)</td>
+              <td>Outputs 3-voice polyphonic square-wave audio with high-note duty scaling</td>
+            </tr>
+            <tr>
+              <td><strong>MFRC522 RFID Reader</strong></td>
+              <td>1</td>
+              <td><code>SCK=GP18</code>, <code>MOSI=GP19</code>, <code>MISO=GP16</code>, <code>CS=GP17</code>, <code>RST=GP20</code></td>
+              <td>Reads the 4-byte UID embedded in each 3D-printed disc every 100 ms</td>
+            </tr>
+            <tr>
+              <td><strong>IR Obstacle Avoidance Module</strong></td>
+              <td>1</td>
+              <td><code>GP28</code> (Digital In)</td>
+              <td>Detects disc orientation to select track index <code>0</code> or <code>1</code> per RFID tag</td>
+            </tr>
+            <tr>
+              <td><strong>Portable Battery Bank</strong></td>
+              <td>1</td>
+              <td>Micro-USB to Pico</td>
+              <td>Provides untethered power; accessible via a bottom power-switch cutout</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Video Demos -->
+    <section id="demos">
+      <h2>Working Demos</h2>
+      <p>
+        Both clips show the completed enclosure running untethered off the internal battery pack. Turn audio on to hear the 3-buzzer polyphony and instant track switching when flipping a disc.
+      </p>
+
+      <div class="grid-2" style="margin-top: 1rem;">
+        <div class="video-card">
+          <video controls playsinline preload="metadata">
+            <source src="video_1.mp4" type="video/mp4" />
+            Your browser does not support embedded MP4 playback.
+          </video>
+          <div class="video-info">
+            <h3>Full 2-Disc / 4-Song Demonstration</h3>
+            <p style="margin-bottom: 0; font-size: 0.88rem;">
+              Cycles through both sides of the white disc and both sides of the black disc, showing track start, flip detection, and clean playback stop upon removal.
+            </p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <video controls playsinline preload="metadata">
+            <source src="VID_20261208_102442_693.mp4" type="video/mp4" />
+            Your browser does not support embedded MP4 playback.
+          </video>
+          <div class="video-info">
+            <h3>Close-Up Top-Slot Flip Test</h3>
+            <p style="margin-bottom: 0; font-size: 0.88rem;">
+              Close-up view of the black 3D-printed disc inserted into the top slot, pulled out, flipped 180&deg;, and reinserted to immediately trigger the second song on the same RFID tag.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Build Gallery -->
+    <section id="gallery">
+      <h2>Build &amp; Hardware Gallery</h2>
+      <p>Click any photo to view full size.</p>
+
+      <div class="gallery-grid" style="margin-top: 1rem;">
+        <figure class="gallery-item">
+          <img
+            src="IMG_20261208_102519_217.jpg"
+            alt="Completed Minecraft Jukebox box exterior on desk"
+            data-lightbox="Completed Minecraft Jukebox showing the hand-colored laser-etched pixel grid, acoustic vent holes, and black edge reinforcement."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Final Enclosure Exterior</strong>
+            6.5&Prime; &times; 6.5&Prime; cardboard cube with etched pixel grid and sound vents.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img
+            src="IMG_20261208_102520_751.jpg"
+            alt="Internal mounting of MFRC522 RFID reader and IR sensor inside box"
+            data-lightbox="Interior view showing the MFRC522 RFID reader and IR obstacle avoidance sensor mounted on an internal cardboard baffle directly beneath the disc slot."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Internal Sensor Mount</strong>
+            MFRC522 reader and IR sensor positioned right under the top disc slot.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img
+            src="IMG_20261208_102524_658.jpg"
+            alt="Full powered breadboard circuit on workbench next to white 3D-printed disc"
+            data-lightbox="Powered bench test showing the Raspberry Pi Pico, three passive buzzers, MFRC522 reader, IR sensor, and white 3D-printed pixel disc."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Powered Bench Prototype</strong>
+            Pico, 3 passive buzzers, RFID module, and IR sensor wired for testing.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img
+            src="PXL_20261208_031410862.jpg"
+            alt="Overhead shot of breadboard wiring and jumper harness"
+            data-lightbox="Overhead view of the breadboard wiring harness connecting the Raspberry Pi Pico to the RFID reader, IR sensor, and buzzer pins."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Breadboard Wiring Harness</strong>
+            Jumper routing from Pico GPIO headers to the SPI RFID and buzzer buses.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img
+            src="PXL_20261208_031412919.jpg"
+            alt="Portable battery bank taped inside the bottom of the enclosure"
+            data-lightbox="Portable battery bank secured to the bottom floor of the enclosure with a routed micro-USB cable and bottom switch cutout."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Internal Battery Mounting</strong>
+            Power bank secured at the base with an external bottom power-button cutout.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img
+            src="PXL_20261208_031416012.jpg"
+            alt="Laser-cut cardboard enclosure side panel with pierced acoustic holes"
+            data-lightbox="Finger-jointed cardboard enclosure side panel after manually piercing acoustic vent clusters into alternating pixel tiles to improve buzzer volume."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Acoustic Vent Modification</strong>
+            Hand-pierced sound holes added across the walls so the buzzers stay audible.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img
+            src="PXL_20261208_031408609.jpg"
+            alt="Hand-coloring the pixel grid on the cardboard jukebox"
+            data-lightbox="Coloring individual laser-etched squares with brown art markers to replicate the Minecraft jukebox texture."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Pixel-Art Finishing</strong>
+            Coloring the laser-etched grid by hand with markers.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img
+            src="PXL_20261208_033339716.jpg"
+            alt="Team assembling the top disc-slot lid in the makerspace"
+            data-lightbox="Final makerspace assembly aligning and securing the slotted top panel over the internal electronics."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Top Slot Assembly</strong>
+            Fitting the slotted lid over the sensor baffle in the makerspace.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Source Code -->
+    <section id="code">
+      <h2>Source Code</h2>
+      <p>
+        Switch between the Raspberry Pi Pico MicroPython runtime (<code>PicoProject.py</code>) and the desktop MIDI-to-binary conversion utility (<code>MIDI_Parser.py</code>).
+      </p>
+
+      <div class="code-shell" style="margin-top: 1rem;">
+        <div class="code-header">
+          <div class="code-tabs" role="tablist">
+            <button class="code-tab active" type="button" data-tab="pico">PicoProject.py (MicroPython)</button>
+            <button class="code-tab" type="button" data-tab="parser">MIDI_Parser.py (Desktop Python)</button>
+          </div>
+          <div class="code-actions">
+            <span class="badge badge-amber" id="code-authorship">Human + AI Assisted</span>
+            <button class="copy-btn" type="button" id="copy-code-btn">Copy Code</button>
+          </div>
+        </div>
+
+        <pre id="panel-pico"><code>from machine import Pin, PWM, Timer
+from RFID_SENSOR_REAL import MFRC522
+import time
+import struct #Coverts bewteen Python values and binary data
+
+Buzzer1Pin = 6
+Buzzer2Pin = 8
+Buzzer3Pin = 10
+ObstacleAvoidPin = 28
+
+Buzzers = (PWM(Pin(Buzzer1Pin)), PWM(Pin(Buzzer2Pin)), PWM(Pin(Buzzer3Pin)))
+ObstacleAvoid = Pin(ObstacleAvoidPin, Pin.IN)
+BuzzerState = [[0,0],[0,0],[0,0]] #Time, Duty
+
+TIMER_PERIOD = 5 #milliseconds
+RAMP_DOWN = False #A variable for gradually ramping down the buzzers. Hopefully it will make the sound quality better.
+FADE_PERCENTAGE = 0.85
+FADE_CUTOFF = 200
+
+song_file = None
+next_note = None
+Songs = { # RFID = Disk. Each Disk holds 2 songs based on Obstacle Avoidance Module
+    "8853d6df" : ("Mary Had a Little Lamb_table.bin", "Jingle bells_table.bin"),
+    "88538be5" : ("Beethoven - Fur Elise.mid_table.bin", "Twinkle Twinkle Little Star (MIDI Version)_table.bin"),
+         }
+
+def update_buzzers(timer): #Pico timer automatically passes 1 argument so this is needed.
+    for i in range(0,len(Buzzers)):
+        if BuzzerState[i][0] &gt; 0: #If time left on the tone is greater than 0, then tick down
+            BuzzerState[i][0] -= TIMER_PERIOD
+        elif BuzzerState[i][1] &gt; 0: #If the time left on the tone is over, start fading out
+            if RAMP_DOWN == True:
+                BuzzerState[i][1] = int(BuzzerState[i][1] * FADE_PERCENTAGE)
+                if BuzzerState[i][1] &lt; FADE_CUTOFF:
+                    BuzzerState[i][1] = 0
+            else:
+                BuzzerState[i][1] = 0
+            Buzzers[i].duty_u16(BuzzerState[i][1])
+
+def play_tone(buzzerNumber, frequency, duration):
+    if frequency &lt; 8:
+        return
+    
+    if frequency &lt;= 400:
+        duty = 32768
+    else:
+        duty = max(400, int(32768 * (400 / frequency) ** 2)) ##Clamping the dutying trying to minimize loud high notes
+    
+    Buzzer = Buzzers[buzzerNumber]
+    BuzzerState[buzzerNumber][0] = duration
+    BuzzerState[buzzerNumber][1] = duty
+    
+    Buzzer.freq(int(frequency))
+    Buzzer.duty_u16(duty)
+        
+def stop_buzzers():
+    for i in range(0,len(Buzzers)):
+        BuzzerState[i][0] = 0
+        BuzzerState[i][1] = 0
+        Buzzers[i].duty_u16(0)
+        
+def end_song():
+    global song_file, next_note
+    stop_buzzers()
+    next_note = None
+    if song_file is not None:
+        song_file.close()
+        song_file = None
+
+#RFID Reader
+reader = MFRC522(sck=18, mosi=19, miso=16, rst=20, cs=17)
+
+version = reader._rreg(0x37)
+print("Reader check:", hex(version))
+if version in (0x00, 0xFF):
+    print("Reader not responding. Check wiring and solder joints.")
+else:
+    print("Reader OK. Hold a tag over the module.")
+  
+miss_count = 0
+MISS_LIMIT = 2
+RFID_POLL_MS = 100
+
+known = {}
+last = None
+
+# Main loop
+Timer().init(period=TIMER_PERIOD, mode=Timer.PERIODIC, callback=update_buzzers) # Built in PICO timer that will update buzzers on a loop
+next_note_ms = 0
+last_rfid_ms = time.ticks_ms()
+
+while True:
+    now = time.ticks_ms() #Pico's built millisecond counter, essentially grabs current
+    
+    # Plays the music from the .bin file
+    while song_file is not None:
+        if next_note is None:
+            chunk = song_file.read(7) #Reads the files 7 bytes at a time, because 7 byte is the length of 1 set of tones for the buzzers
+            if len(chunk) &lt; 7: # No more notes left to read
+                song_file.close()
+                song_file = None
+                break
+            next_note = struct.unpack("&lt;BHHH", chunk) #Unpacks the bytes into Python: buzzer_id, wait_ms, duration_ms, freq_hz
+            # &lt; = the least significant byte is stored first. Matching how the Raspberry Pi Pico's processor reads memory
+            # B = 1 byte int, H = 2 byte int
+            next_note_ms = time.ticks_add(next_note_ms, next_note[1])
+        
+        if time.ticks_diff(now, next_note_ms) &lt; 0: # Checks if next_note_ms is still in the future, and exits the loop early if it is not time to play the note yet.
+            break
+
+        buzzer_id, wait_ms, duration_ms, freq_hz = next_note
+        next_note = None
+        play_tone(buzzer_id, freq_hz, duration_ms)
+    
+    # Poll RFID every 100 ms
+    if time.ticks_diff(now, last_rfid_ms) &gt;= RFID_POLL_MS:
+        last_rfid_ms = now
+        reader.init()
+        stat, _ = reader.request(reader.REQIDL)
+        
+        if stat == reader.OK:
+            stat, uid = reader.anticoll()
+            if stat == reader.OK:
+                miss_count = 0
+                tag_id = "".join("%02x" % x for x in uid[:4])
+                
+                ObstacleAvoidValue = ObstacleAvoid.value() #1 if clear, 0 if obstacle
+                if tag_id in Songs:
+                    SongId = Songs[tag_id][ObstacleAvoidValue]
+                else:
+                    SongId = tag_id # For first time calibration, it gets tag_id instead of songId
+                
+                if SongId == last:
+                    continue
+                
+                if tag_id not in known:
+                    known[tag_id] = len(known) + 1
+                    print("NEW tag #%d  UID: %s" % (known[tag_id], tag_id))
+                else:
+                    print("Seen before: tag #%d  UID: %s" % (known[tag_id], tag_id))
+                    
+                last = SongId
+                end_song()
+                if tag_id in Songs:
+                    # Songs are saved as .bin for maximum storage.
+                    song_file = open(SongId, "rb") #Opens the song.bin
+                    next_note_ms = now
+                    print(SongId)
+                continue
+            
+        # No tag in range
+        miss_count += 1
+        if miss_count &gt;= MISS_LIMIT:
+            miss_count = 0
+            last = None
+            end_song()</code></pre>
+
+        <pre id="panel-parser" class="hidden"><code>import os
+import struct
+import tkinter as tk
+from tkinter import filedialog
+import mido
+
+# Output limit for the saved .txt and .bin files: a number (e.g., 500) or None for ALL rows
+MAX_ROWS = None
+
+# How many rows to print in the Thonny Shell: a number (e.g., 20) or None for ALL rows
+PRINT_ROWS = 10
+
+# Short gap (ms) inserted between back-to-back identical notes on the same buzzer (0 to disable)
+RETRIGGER_GAP_MS = 15
+
+# Binary row layout: little-endian, no padding (7 bytes per row)
+# B = buzzer_id (1 byte), H = wait_ms (2 bytes), H = duration_ms (2 bytes), H = frequency_hz (2 bytes)
+ROW_FORMAT = "&lt;BHHH"
+
+
+def midi_note_to_hz(note):
+  freq = round(440.0 * (2.0 ** ((note - 69) / 12.0)))
+  return max(8, freq)  # RP2040 hardware PWM requires frequency &gt;= 8 Hz
+
+
+def pick_midi_file():
+  root = tk.Tk()
+  root.withdraw()
+  root.attributes("-topmost", True)
+  path = filedialog.askopenfilename(
+      title="Select a MIDI file",
+      filetypes=[("MIDI files", "*.mid *.midi"), ("All files", "*.*")],
+  )
+  root.destroy()
+  return path
+
+
+def parse_midi_to_table(
+    midi_path,
+    txt_path,
+    bin_path,
+    max_rows=None,
+    trim_leading_silence=True,
+    retrigger_gap_ms=RETRIGGER_GAP_MS,
+):
+  mid = mido.MidiFile(midi_path)
+
+  active_counts = {}  # (channel, note) -&gt; [active_count, latest_order]
+  slots = [None, None, None]  # Active (note, start_ms) per buzzer (0, 1, 2)
+  completed_notes = []  # (start_ms, buzzer_id, duration_ms, freq_hz)
+
+  current_ms = 0.0
+  order = 0
+  batch_dirty = False
+  batch_note_on = set()
+  batch_note_off = set()
+
+  def flush_batch(now_ms):
+    nonlocal batch_dirty
+    if not batch_dirty:
+      return
+
+    # Deduplicate identical pitches across channels, keeping the newest trigger
+    unique_pitches = {}
+    for (_, note), (count, note_order) in active_counts.items():
+      if count &gt; 0:
+        if note not in unique_pitches or note_order &gt; unique_pitches[note]:
+          unique_pitches[note] = note_order
+
+    # Cap at 3 voices: lowest (bass), highest (melody), and newest middle note
+    if len(unique_pitches) &lt;= 3:
+      target = set(unique_pitches.keys())
+    else:
+      sorted_pitches = sorted(unique_pitches.keys())
+      low = sorted_pitches[0]
+      high = sorted_pitches[-1]
+      mid_note = max(sorted_pitches[1:-1], key=lambda p: unique_pitches[p])
+      target = {low, mid_note, high}
+
+    # Pitches that received both note_off and note_on at the exact same timestamp
+    retriggered = batch_note_on &amp; batch_note_off
+
+    # Finalize notes on buzzers whose pitches ended, were displaced, or re-triggered
+    for buzzer_id in range(3):
+      if slots[buzzer_id] is not None:
+        slot_note, start_ms = slots[buzzer_id]
+        if slot_note not in target or slot_note in retriggered:
+          duration_ms = now_ms - start_ms
+          if duration_ms &gt; 0:
+            completed_notes.append(
+                (start_ms, buzzer_id, duration_ms, midi_note_to_hz(slot_note))
+            )
+          slots[buzzer_id] = None
+
+    # Assign new notes to free buzzers without interrupting held notes
+    playing = {slot[0] for slot in slots if slot is not None}
+    for note in sorted(target):
+      if note not in playing:
+        free_buzzer = slots.index(None)
+        slots[free_buzzer] = (note, now_ms)
+
+    batch_dirty = False
+    batch_note_on.clear()
+    batch_note_off.clear()
+
+  for msg in mid:
+    # Flush all simultaneous events from the previous timestamp before advancing time
+    if msg.time &gt; 0:
+      flush_batch(round(current_ms))
+      current_ms += msg.time * 1000.0
+
+    # Skip metadata, SysEx, and MIDI percussion (channel 9 in 0-based indexing)
+    if msg.is_meta or not hasattr(msg, "channel") or msg.channel == 9:
+      continue
+
+    if msg.type == "note_on" and msg.velocity &gt; 0:
+      order += 1
+      key = (msg.channel, msg.note)
+      if key in active_counts:
+        active_counts[key][0] += 1
+        active_counts[key][1] = order
+      else:
+        active_counts[key] = [1, order]
+      batch_note_on.add(msg.note)
+      batch_dirty = True
+    elif msg.type == "note_off" or (msg.type == "note_on" and msg.velocity == 0):
+      key = (msg.channel, msg.note)
+      if key in active_counts:
+        active_counts[key][0] -= 1
+        if active_counts[key][0] &lt;= 0:
+          del active_counts[key]
+      batch_note_off.add(msg.note)
+      batch_dirty = True
+
+  # Flush the final timestamp batch and close any notes still held at EOF
+  end_ms = round(current_ms)
+  flush_batch(end_ms)
+  for buzzer_id in range(3):
+    if slots[buzzer_id] is not None:
+      slot_note, start_ms = slots[buzzer_id]
+      duration_ms = end_ms - start_ms
+      if duration_ms &gt; 0:
+        completed_notes.append(
+            (start_ms, buzzer_id, duration_ms, midi_note_to_hz(slot_note))
+        )
+      slots[buzzer_id] = None
+
+  # Sort notes chronologically by start time, then buzzer_id
+  completed_notes.sort(key=lambda item: (item[0], item[1]))
+
+  # Optionally carve a tiny gap between back-to-back identical notes on the same buzzer
+  if retrigger_gap_ms &gt; 0:
+    last_idx_for_buzzer = [None, None, None]
+    for idx, (start_ms, b_id, dur_ms, freq_hz) in enumerate(completed_notes):
+      prev_idx = last_idx_for_buzzer[b_id]
+      if prev_idx is not None:
+        p_start, p_bid, p_dur, p_freq = completed_notes[prev_idx]
+        gap = min(retrigger_gap_ms, p_dur // 3)
+        if p_freq == freq_hz and gap &gt; 0 and (p_start + p_dur) &gt; (start_ms - gap):
+          new_dur = max(1, start_ms - p_start - gap)
+          completed_notes[prev_idx] = (p_start, p_bid, new_dur, p_freq)
+      last_idx_for_buzzer[b_id] = idx
+
+  # Build final table as (buzzer_id, wait_ms, duration_ms, frequency_hz)
+  table = []
+  if completed_notes:
+    last_start_ms = completed_notes[0][0] if trim_leading_silence else 0
+    for start_ms, buzzer_id, duration_ms, freq_hz in completed_notes:
+      wait_ms = max(0, start_ms - last_start_ms)
+      last_start_ms = start_ms
+      table.append((buzzer_id, wait_ms, duration_ms, freq_hz))
+
+  total_rows = len(table)
+
+  if max_rows is not None:
+    table = table[:max_rows]
+
+  # 1. Write human-readable .txt file
+  with open(txt_path, "w", encoding="utf-8") as f:
+    f.write("# (buzzer_id, wait_ms, duration_ms, frequency_hz)\n")
+    f.write("MUSIC_TABLE = (\n")
+    for buzzer_id, wait_ms, duration_ms, freq_hz in table:
+      f.write(
+          f"    ({buzzer_id}, {wait_ms:5d}, {duration_ms:5d}, {freq_hz:5d}),\n"
+      )
+    f.write(")\n")
+
+  # 2. Write compact .bin file (7 bytes per row, 16-bit unsigned max = 65535)
+  clamped_rows = 0
+  with open(bin_path, "wb") as bf:
+    for buzzer_id, wait_ms, duration_ms, freq_hz in table:
+      if wait_ms &gt; 65535 or duration_ms &gt; 65535 or freq_hz &gt; 65535:
+        clamped_rows += 1
+      bf.write(
+          struct.pack(
+              ROW_FORMAT,
+              buzzer_id,
+              min(65535, wait_ms),
+              min(65535, duration_ms),
+              min(65535, freq_hz),
+          )
+      )
+
+  return table, total_rows, clamped_rows
+
+
+def main():
+  midi_path = pick_midi_file()
+  if not midi_path:
+    print("No MIDI file selected.")
+    return
+
+  folder = os.path.dirname(midi_path)
+  base_name = os.path.splitext(os.path.basename(midi_path))[0]
+  txt_path = os.path.join(folder, f"{base_name}_table.txt")
+  bin_path = os.path.join(folder, f"{base_name}_table.bin")
+
+  table, total_rows, clamped_rows = parse_midi_to_table(
+      midi_path, txt_path, bin_path, max_rows=MAX_ROWS
+  )
+  bin_bytes = len(table) * struct.calcsize(ROW_FORMAT)
+
+  print(f"Done! Wrote {len(table)} of {total_rows} total rows.")
+  print("TXT:", txt_path)
+  print(f"BIN: {bin_path} ({bin_bytes} bytes)")
+  if clamped_rows &gt; 0:
+    print(f"Warning: {clamped_rows} row(s) had wait_ms/duration_ms &gt; 65535 and were clamped in .bin.")
+
+  rows_to_print = table if PRINT_ROWS is None else table[:PRINT_ROWS]
+  print(f"\nShowing {len(rows_to_print)} of {len(table)} rows:")
+  print("# (buzzer_id, wait_ms, duration_ms, frequency_hz)")
+  print("MUSIC_TABLE = (")
+  for buzzer_id, wait_ms, duration_ms, freq_hz in rows_to_print:
+    print(f"    ({buzzer_id}, {wait_ms:5d}, {duration_ms:5d}, {freq_hz:5d}),")
+  print(")")
+
+
+if __name__ == "__main__":
+  main()</code></pre>
+      </div>
+    </section>
+
+    <!-- Design Process & Testing Log -->
+    <section id="process">
+      <h2>Design Process, Adaptations &amp; Testing</h2>
+
+      <div class="timeline" style="margin-bottom: 1.75rem;">
+        <div class="timeline-item">
+          <div class="timeline-week">Week 1 &mdash; Concept &amp; Notebook Setup</div>
+          <p style="margin-bottom: 0;">
+            Defined the goal of translating virtual Minecraft music into physical hardware and set up the team digital design notebook.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 2 &mdash; Dual-Track Disc Concept &amp; Peer Review</div>
+          <p style="margin-bottom: 0;">
+            Combined team concepts to place the Pico inside the jukebox, mount the reader beneath the top slot, and pair optical detection with RFID to store two songs per disc.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 3 &mdash; Wiring, Soldering, CAD &amp; Firmware</div>
+          <p style="margin-bottom: 0;">
+            Ethan completed breadboard wiring and soldering, Mary developed the AutoCAD enclosure drawings, and Nate finished the MicroPython playback loop and binary song parser. Presented the working bench prototype and reviewed three peer teams.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 4 &mdash; Fabrication, Pivots &amp; Final Assembly</div>
+          <p style="margin-bottom: 0;">
+            When the makerspace ran out of birch wood, we pivoted to laser-cut cardboard and scaled the cube down to 6.5&Prime; &times; 6.5&Prime; to match available stock while comfortably housing the breadboard and battery pack. After testing inside the sealed box, we added hand-pierced acoustic vent holes across the walls to boost buzzer volume and cut a bottom switch opening so the battery can be toggled without disassembling the box.
+          </p>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom: 0.75rem;">Coding &amp; Hardware Testing Log (Dec 2)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Subsystem Tested</th>
+              <th>Test Condition</th>
+              <th>Result</th>
+              <th>Resolution / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MIDI to Binary Converter</strong></td>
+              <td>Input MIDI file parsed through script</td>
+              <td><span class="badge badge-emerald">Pass</span></td>
+              <td>Generates compact 7-byte-per-note <code>.bin</code> tables and readable <code>.txt</code> output.</td>
+            </tr>
+            <tr>
+              <td><strong>Buzzer Output Function</strong></td>
+              <td>Play test tone across passive buzzers</td>
+              <td><span class="badge badge-emerald">Pass</span></td>
+              <td>Plays clean tones with configurable fade-out and high-frequency duty clamping.</td>
+            </tr>
+            <tr>
+              <td><strong>MFRC522 RFID Reader</strong></td>
+              <td>Hold RFID tag over reader coil</td>
+              <td><span class="badge badge-emerald">Pass</span></td>
+              <td>Consistently scans and returns unique 4-byte hex UIDs.</td>
+            </tr>
+            <tr>
+              <td><strong>Obstacle Avoidance Module</strong></td>
+              <td>Place object/disc in front of IR sensor</td>
+              <td><span class="badge badge-emerald">Pass</span></td>
+              <td>Reliably toggles digital output between <code>0</code> (blocked) and <code>1</code> (clear).</td>
+            </tr>
+            <tr>
+              <td><strong>Core Non-Blocking Loop</strong></td>
+              <td>Continuous <code>while True</code> loop driving 3 buzzers + RFID</td>
+              <td><span class="badge badge-amber">Debugged &rarr; Pass</span></td>
+              <td>Initial timing conflicts stalled playback; resolved by coordinating <code>time.ticks_ms()</code> note scheduling with the 5 ms periodic timer.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- AI Disclaimer -->
+    <section id="ai-disclaimer">
+      <div class="ai-notice">
+        <h2>AI Disclosure &amp; Attribution</h2>
+        <p style="color: #d6dde6; margin-bottom: 0;">
+          In the interest of transparency for GE1501 Cornerstone of Engineering 1, generative AI was used in the following parts of this project:
+        </p>
+        <ul class="ai-list">
+          <li>
+            <strong>Portfolio Website (<code>index.html</code>):</strong> The HTML, CSS, and JavaScript for this GitHub Pages portfolio were generated by AI using our team's design notebook, source code, photos, and demo videos.
+          </li>
+          <li>
+            <strong>Desktop MIDI Parser (<code>MIDI_Parser.py</code>):</strong> The Python script that converts multi-track MIDI files into 3-voice <code>.txt</code> and 7-byte <code>.bin</code> tables was generated by AI.
+          </li>
+          <li>
+            <strong>Main Raspberry Pi Pico Firmware (<code>PicoProject.py</code>):</strong> Written through human-generated code and debugging with AI assistance for timing structure, binary unpacking, and sensor polling refinements.
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Group MNE (Nate Cheng, Mary Nassour, Ethan Catindig) &bull; GE1501 Cornerstone of Engineering 1, Section 304 &bull; Portfolio generated with AI assistance.
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button class="lightbox-close" type="button" id="lightbox-close">Close &times;</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    // 1. Interactive Disc-Flip Mapping Preview
+    const songMap = {
+      "8853d6df": [
+        { file: "Mary Had a Little Lamb_table.bin", title: "Mary Had a Little Lamb" },
+        { file: "Jingle bells_table.bin", title: "Jingle Bells" }
+      ],
+      "88538be5": [
+        { file: "Beethoven - Fur Elise.mid_table.bin", title: "Beethoven — Für Elise" },
+        { file: "Twinkle Twinkle Little Star (MIDI Version)_table.bin", title: "Twinkle Twinkle Little Star" }
+      ]
+    };
+
+    let currentDisc = "8853d6df";
+    let currentSide = 0;
+
+    const outUid = document.getElementById("out-uid");
+    const outIr = document.getElementById("out-ir");
+    const outFile = document.getElementById("out-file");
+    const outTitle = document.getElementById("out-title");
+
+    function updateSim() {
+      const track = songMap[currentDisc][currentSide];
+      outUid.textContent = currentDisc;
+      outIr.textContent = currentSide === 0 ? "0 (Obstacle Detected)" : "1 (Clear)";
+      outFile.textContent = track.file;
+      outTitle.textContent = track.title;
+    }
+
+    document.querySelectorAll("[data-disc]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-disc]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentDisc = btn.dataset.disc;
+        updateSim();
+      });
+    });
+
+    document.querySelectorAll("[data-side]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-side]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentSide = Number(btn.dataset.side);
+        updateSim();
+      });
+    });
+
+    // 2. Code Tabs & Copy Button
+    const tabs = document.querySelectorAll(".code-tab");
+    const panelPico = document.getElementById("panel-pico");
+    const panelParser = document.getElementById("panel-parser");
+    const authorshipBadge = document.getElementById("code-authorship");
+    const copyBtn = document.getElementById("copy-code-btn");
+    let activeTab = "pico";
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeTab = tab.dataset.tab;
+
+        if (activeTab === "pico") {
+          panelPico.classList.remove("hidden");
+          panelParser.classList.add("hidden");
+          authorshipBadge.textContent = "Human + AI Assisted";
+        } else {
+          panelPico.classList.add("hidden");
+          panelParser.classList.remove("hidden");
+          authorshipBadge.textContent = "AI Generated";
+        }
+      });
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const codeEl = activeTab === "pico"
+        ? panelPico.querySelector("code")
+        : panelParser.querySelector("code");
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = "Copy Code"; }, 1600);
+      } catch {
+        copyBtn.textContent = "Select & Copy";
+        setTimeout(() => { copyBtn.textContent = "Copy Code"; }, 1600);
+      }
+    });
+
+    // 3. Image Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxClose = document.getElementById("lightbox-close");
+
+    document.querySelectorAll("[data-lightbox]").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.getAttribute("src");
+        lightboxImg.alt = img.getAttribute("alt");
+        lightboxCaption.textContent = img.dataset.lightbox;
+        lightbox.classList.add("open");
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
