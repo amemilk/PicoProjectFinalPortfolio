@@ -99,14 +99,14 @@
 
     nav {
       display: flex;
-      gap: 1.15rem;
+      gap: 1rem;
       flex-wrap: wrap;
     }
 
     nav a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 500;
       transition: color 0.15s ease;
     }
@@ -312,10 +312,6 @@
       padding: 1.25rem;
     }
 
-    .card-muted {
-      background: var(--surface-2);
-    }
-
     .badge {
       display: inline-block;
       font-family: "JetBrains Mono", monospace;
@@ -337,6 +333,86 @@
       color: var(--amber);
       background: var(--amber-dim);
       border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    /* Feature Lists */
+    .detail-list {
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+      margin-top: 0.85rem;
+    }
+
+    .detail-list li {
+      padding-left: 0.85rem;
+      border-left: 2px solid var(--wood);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .detail-list strong {
+      color: var(--text);
+    }
+
+    /* AutoCAD Frame & Placeholder */
+    .cad-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cad-frame img {
+      width: 100%;
+      min-height: 310px;
+      max-height: 430px;
+      object-fit: contain;
+      background: #0d1014;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .cad-placeholder {
+      min-height: 310px;
+      padding: 2.25rem 1.5rem;
+      background:
+        linear-gradient(to right, rgba(44, 51, 59, 0.25) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(to bottom, rgba(44, 51, 59, 0.25) 1px, transparent 1px) 0 0 / 24px 24px,
+        #0d1014;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.6rem;
+      color: var(--muted);
+      border: 2px dashed rgba(197, 139, 82, 0.45);
+      margin: 0.85rem;
+      border-radius: 8px;
+    }
+
+    .cad-badge {
+      font-family: "Silkscreen", monospace;
+      font-size: 0.85rem;
+      color: var(--wood);
+      background: var(--wood-dim);
+      border: 1px solid rgba(197, 139, 82, 0.4);
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .cad-placeholder strong {
+      font-family: "JetBrains Mono", monospace;
+      color: #f4f7fa;
+      font-size: 0.95rem;
+    }
+
+    .cad-placeholder span {
+      font-size: 0.86rem;
+      max-width: 36ch;
     }
 
     /* Interactive Disc-Flip Logic Widget */
@@ -430,15 +506,41 @@
       flex-direction: column;
     }
 
+    .video-embed-wrap {
+      width: 100%;
+      height: 440px;
+      background: #000;
+    }
+
+    .video-embed-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
     .video-card video {
       width: 100%;
-      max-height: 440px;
+      height: 440px;
       background: #000;
       display: block;
     }
 
     .video-info {
       padding: 1rem 1.15rem;
+    }
+
+    .yt-link {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--wood);
+      text-decoration: none;
+    }
+
+    .yt-link:hover {
+      text-decoration: underline;
     }
 
     /* Gallery */
@@ -610,7 +712,7 @@
     }
 
     .hidden {
-      display: none;
+      display: none !important;
     }
 
     /* Timeline */
@@ -762,11 +864,13 @@
       </a>
       <nav>
         <a href="#overview">Overview</a>
-        <a href="#how-it-works">How It Works</a>
+        <a href="#how-it-works">Software</a>
+        <a href="#wiring">Wiring</a>
+        <a href="#autocad">AutoCAD</a>
         <a href="#demos">Demos</a>
-        <a href="#gallery">Build Gallery</a>
+        <a href="#gallery">Gallery</a>
         <a href="#code">Code</a>
-        <a href="#process">Design Log</a>
+        <a href="#process">Log</a>
         <a href="#ai-disclaimer">AI Disclosure</a>
       </nav>
     </div>
@@ -820,7 +924,7 @@
     <section id="overview">
       <h2>Project Overview &amp; Team</h2>
       <p>
-        Our goal was to bring virtual game music into physical hardware by converting standard MIDI files into compact binary tables that a Raspberry Pi Pico can stream in real time across three passive buzzers. Each physical disc contains one RFID tag; pairing the RFID reader with an IR obstacle avoidance sensor doubles the track capacity of every disc without needing extra tags.
+        Our goal was to bring virtual game music into physical hardware by converting standard MIDI files into compact binary tables that a Raspberry Pi Pico can stream in real time across three passive buzzers. Each physical disc contains one RFID tag; pairing the RFID reader with an IR obstacle avoidance sensor doubles the track capacity of every disc without needing extra tags. While each teammate led a primary subsystem, all three of us worked together on final assembly and integration.
       </p>
 
       <div class="grid-3" style="margin-top: 1.25rem;">
@@ -828,29 +932,29 @@
           <span class="badge badge-emerald">Software &amp; Logic</span>
           <h3 style="margin-top: 0.6rem;">Nate Cheng</h3>
           <p style="margin-bottom: 0;">
-            Raspberry Pi Pico MicroPython firmware, non-blocking 3-buzzer playback timer, RFID/IR state polling, and MIDI-to-binary song pipeline.
+            Raspberry Pi Pico MicroPython firmware, non-blocking 3-buzzer playback timer, RFID/IR state polling, MIDI-to-binary pipeline, and final box assembly.
           </p>
         </div>
         <div class="card">
-          <span class="badge">CAD &amp; Physical Design</span>
+          <span class="badge">AutoCAD &amp; Physical Design</span>
           <h3 style="margin-top: 0.6rem;">Mary Nassour</h3>
           <p style="margin-bottom: 0;">
-            AutoCAD enclosure layout, laser-cut box sizing, 3D-printed pixel music discs, acoustic vent cutouts, and pixel-art exterior finishing.
+            AutoCAD enclosure layout, laser-cut panel sizing, 3D-printed pixel discs, internal RFID cardboard prop (with Ethan), pixel-art coloring, and final assembly.
           </p>
         </div>
         <div class="card">
-          <span class="badge">Electronics &amp; Assembly</span>
+          <span class="badge">Wiring &amp; Electronics</span>
           <h3 style="margin-top: 0.6rem;">Ethan Catindig</h3>
           <p style="margin-bottom: 0;">
-            Breadboard wiring, component soldering, MFRC522 SPI connections, IR sensor integration, and internal mounting inside the enclosure.
+            Breadboard wiring, RFID header soldering, SPI and buzzer routing, internal cardboard RFID prop (with Mary), and final assembly.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- How It Works -->
+    <!-- How It Works (Software & Logic) -->
     <section id="how-it-works">
-      <h2>System Architecture &amp; Hardware</h2>
+      <h2>Software Architecture &amp; Dual-Track Logic</h2>
       <div class="grid-2">
         <div class="card">
           <h3>1. Dual-Song Disc Detection</h3>
@@ -858,14 +962,14 @@
             The Pico polls the <strong>MFRC522 RFID reader</strong> every <code>100 ms</code> over SPI. Once a disc UID is read, the firmware immediately checks the digital output of the <strong>IR Obstacle Avoidance module</strong> on <code>GP28</code>.
           </p>
           <p style="margin-bottom: 0;">
-            Because the IR sensor reads <code>1</code> when clear and <code>0</code> when blocked by the disc geometry, each UID maps to a 2-element tuple of <code>.bin</code> files—letting a single disc hold two distinct tracks depending on which way it is inserted. Removing the disc triggers two consecutive missed reads (<code>MISS_LIMIT = 2</code>) and cleanly stops playback.
+            Because the IR sensor reads <code>1</code> when clear and <code>0</code> when blocked by the disc, each UID maps to a 2-element tuple of <code>.bin</code> files—letting a single disc hold two distinct tracks depending on which way it is inserted. Removing the disc triggers two consecutive missed reads (<code>MISS_LIMIT = 2</code>) and cleanly stops playback.
           </p>
         </div>
 
         <div class="card">
           <h3>2. 3-Voice Polyphonic Binary Playback</h3>
           <p>
-            A desktop script (<code>MIDI_Parser.py</code>) uses <code>mido</code> to cap any MIDI file to 3 simultaneous voices (bass, melody, newest middle voice), drops percussion (channel 9), inserts a <code>15 ms</code> retrigger gap for repeated notes, and packs each note into a 7-byte little-endian struct (<code>&lt;BHHH</code>): <code>buzzer_id</code>, <code>wait_ms</code>, <code>duration_ms</code>, and <code>frequency_hz</code>.
+            A desktop script (<code>MIDI_Parser.py</code>) uses <code>mido</code> to cap any MIDI file to 3 simultaneous voices (bass, melody, and newest middle voice), drops percussion (channel 9), inserts a <code>15 ms</code> retrigger gap for repeated notes, and packs each note into a 7-byte little-endian struct (<code>&lt;BHHH</code>): <code>buzzer_id</code>, <code>wait_ms</code>, <code>duration_ms</code>, and <code>frequency_hz</code>.
           </p>
           <p style="margin-bottom: 0;">
             On the Pico, the main loop schedules note starts using <code>time.ticks_ms()</code> while a <code>5 ms</code> hardware <code>Timer</code> counts down active note durations. Notes above <code>400 Hz</code> apply squared duty-cycle scaling to keep high pitches from overpowering the lower voices.
@@ -923,9 +1027,46 @@
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Pinout Table -->
-      <h3 style="margin-top: 1.75rem; margin-bottom: 0.75rem;">Hardware Pinout &amp; Components</h3>
+    <!-- Wiring Section -->
+    <section id="wiring">
+      <h2>Electronics &amp; Wiring Breakdown</h2>
+      <p>
+        All electronics run on a single breadboard inside the box, anchored at the base while longer jumper leads carry power and signal lines up to the RFID and IR modules under the top disc slot. Every component shares a common ground (<code>GND</code>) rail tied to the Raspberry Pi Pico.
+      </p>
+
+      <div class="grid-2" style="margin-top: 1.15rem; margin-bottom: 1.5rem;">
+        <div class="card">
+          <h3>Power &amp; Ground Distribution</h3>
+          <p style="margin-bottom: 0;">
+            A portable USB battery bank feeds <code>5V</code> directly into the Pico's Micro-USB port so the jukebox runs completely untethered. The Pico's onboard voltage regulator supplies <code>3.3V</code> to the breadboard power rail for the MFRC522 RFID reader and the IR obstacle avoidance module, matching the Pico's 3.3V GPIO logic levels.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>3-Channel Passive Buzzer Array (PWM)</h3>
+          <p style="margin-bottom: 0;">
+            The three passive buzzers sit on the breadboard and connect to <code>GP6</code>, <code>GP8</code>, and <code>GP10</code>, with their negative terminals tied to <code>GND</code>. Each GPIO pin generates an independent Pulse-Width Modulated (PWM) square wave at the frequency of its assigned note, allowing three distinct pitches to sound at the same time.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>MFRC522 RFID Reader (SPI Bus)</h3>
+          <p style="margin-bottom: 0;">
+            After soldering header pins onto the MFRC522 board, we wired it to the Pico's SPI bus using five digital lines: <code>SCK</code> (<code>GP18</code>) sets the data clock, <code>MOSI</code> (<code>GP19</code>) sends commands from the Pico, <code>MISO</code> (<code>GP16</code>) returns the 4-byte tag UID, <code>CS</code> (<code>GP17</code>) enables the reader on the bus, and <code>RST</code> (<code>GP20</code>) handles hardware resets.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>IR Obstacle Avoidance Sensor (Digital In)</h3>
+          <p style="margin-bottom: 0;">
+            The IR module requires only three wires: <code>3.3V</code>, <code>GND</code>, and a single signal line to <code>GP28</code> configured as a digital input. Its onboard infrared emitter and photodiode compare reflected IR against a set threshold, pulling <code>GP28</code> low (<code>0</code>) when the disc blocks the beam and high (<code>1</code>) when clear.
+          </p>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom: 0.75rem;">Pinout &amp; Component Reference</h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -933,42 +1074,80 @@
               <th>Component</th>
               <th>Qty</th>
               <th>Raspberry Pi Pico Pins</th>
-              <th>Role in System</th>
+              <th>Signal / Role</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Raspberry Pi Pico</strong></td>
               <td>1</td>
-              <td>USB 5V Power (Battery Bank)</td>
-              <td>Streams <code>.bin</code> note tables, runs 5 ms buzzer timer, and polls sensors</td>
+              <td>Micro-USB 5V Input &rarr; 3.3V Rail &amp; GND</td>
+              <td>Runs MicroPython playback loop, 5 ms hardware timer, and sensor polling</td>
             </tr>
             <tr>
               <td><strong>Passive Buzzers</strong></td>
               <td>3</td>
-              <td><code>GP6</code>, <code>GP8</code>, <code>GP10</code> (PWM)</td>
-              <td>Outputs 3-voice polyphonic square-wave audio with high-note duty scaling</td>
+              <td><code>GP6</code>, <code>GP8</code>, <code>GP10</code> + <code>GND</code></td>
+              <td>3 independent PWM audio channels with squared duty scaling above 400 Hz</td>
             </tr>
             <tr>
               <td><strong>MFRC522 RFID Reader</strong></td>
               <td>1</td>
-              <td><code>SCK=GP18</code>, <code>MOSI=GP19</code>, <code>MISO=GP16</code>, <code>CS=GP17</code>, <code>RST=GP20</code></td>
-              <td>Reads the 4-byte UID embedded in each 3D-printed disc every 100 ms</td>
+              <td><code>SCK=GP18</code>, <code>MOSI=GP19</code>, <code>MISO=GP16</code>, <code>CS=GP17</code>, <code>RST=GP20</code>, <code>3.3V</code>, <code>GND</code></td>
+              <td>SPI communication polling disc UIDs every 100 ms</td>
             </tr>
             <tr>
               <td><strong>IR Obstacle Avoidance Module</strong></td>
               <td>1</td>
-              <td><code>GP28</code> (Digital In)</td>
-              <td>Detects disc orientation to select track index <code>0</code> or <code>1</code> per RFID tag</td>
+              <td><code>OUT=GP28</code>, <code>3.3V</code>, <code>GND</code></td>
+              <td>Digital input (<code>0</code> blocked / <code>1</code> clear) selecting Song 0 or Song 1 per disc</td>
             </tr>
             <tr>
               <td><strong>Portable Battery Bank</strong></td>
               <td>1</td>
               <td>Micro-USB to Pico</td>
-              <td>Provides untethered power; accessible via a bottom power-switch cutout</td>
+              <td>Taped to enclosure base with a bottom cutout to toggle power</td>
             </tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- AutoCAD & Enclosure Design -->
+    <section id="autocad">
+      <h2>AutoCAD, Laser Cutting &amp; Assembly</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-amber">Revised for Makerspace Stock</span>
+          <h3 style="margin-top: 0.6rem;">CAD Layout, Material Compromise &amp; Build</h3>
+          <p>
+            We drafted the entire enclosure in <strong>AutoCAD</strong> so the laser cutter could fabricate all six walls directly from flat sheets. Our original design was larger and intended for <strong>plywood</strong>, but when we went to cut, the original layout was too large and the makerspace had run out of plywood. To finish on schedule with the available materials, we revised the CAD drawing, scaled the cube down to <strong>6.5&Prime; &times; 6.5&Prime;</strong>, and laser-cut it out of cardboard instead.
+          </p>
+          <ul class="detail-list">
+            <li><strong>Laser-Cut Grids &amp; Top Slot:</strong> The laser cutter etched the Minecraft square pixel grid onto each face and cut the rectangular disc slot cleanly out of the top panel.</li>
+            <li><strong>Castle-Shaped Interlocking Edges:</strong> Every panel perimeter was cut with alternating tabs and notches (a castle/finger-joint profile) so the walls slotted together structurally before we reinforced the outer seams with black tape.</li>
+            <li><strong>Internal Cardboard RFID Prop:</strong> Because RFID tags need to sit close to the reader coil, <strong>Ethan and Mary</strong> came up with the idea of propping the MFRC522 reader and IR sensor on an angled piece of cardboard inside the box right below the top slot.</li>
+            <li><strong>Team Assembly &amp; Post-Cut Edits:</strong> All three teammates assembled the finished unit together, piercing acoustic vent clusters into the etched squares so the buzzers stayed loud inside the box and cutting a bottom opening to reach the battery power switch.</li>
+          </ul>
+        </div>
+
+        <div class="cad-frame">
+          <img
+            id="autocad-img"
+            src="MNE_Project_AutoCAD_Pic.png"
+            alt="AutoCAD laser-cutting layout for the Minecraft Jukebox enclosure"
+            data-lightbox="AutoCAD laser-cutting layout for the Minecraft Jukebox enclosure, showing the etched square grids, top slot, and castle-shaped interlocking edges."
+            class="hidden"
+          />
+          <div id="autocad-placeholder" class="cad-placeholder">
+            <span class="cad-badge">AUTOCAD PREVIEW</span>
+            <strong>MNE_Project_AutoCAD_Pic.png</strong>
+            <span>Drop <code>MNE_Project_AutoCAD_Pic.png</code> into the root of your GitHub Pages repository and this placeholder will automatically display your CAD drawing.</span>
+          </div>
+          <div class="hero-caption">
+            AutoCAD laser-cutting layout (<code>MNE_Project_AutoCAD_Pic.png</code>). Click to zoom once uploaded.
+          </div>
+        </div>
       </div>
     </section>
 
@@ -981,15 +1160,21 @@
 
       <div class="grid-2" style="margin-top: 1rem;">
         <div class="video-card">
-          <video controls playsinline preload="metadata">
-            <source src="video_1.mp4" type="video/mp4" />
-            Your browser does not support embedded MP4 playback.
-          </video>
+          <div class="video-embed-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/M1QX9x2uOz8"
+              title="Minecraft JukeBox Full 2-Disc / 4-Song Demonstration"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
           <div class="video-info">
             <h3>Full 2-Disc / 4-Song Demonstration</h3>
             <p style="margin-bottom: 0; font-size: 0.88rem;">
               Cycles through both sides of the white disc and both sides of the black disc, showing track start, flip detection, and clean playback stop upon removal.
             </p>
+            <a class="yt-link" href="https://youtube.com/shorts/M1QX9x2uOz8" target="_blank" rel="noopener noreferrer">Watch on YouTube &rarr;</a>
           </div>
         </div>
 
@@ -1018,7 +1203,7 @@
           <img
             src="IMG_20261208_102519_217.jpg"
             alt="Completed Minecraft Jukebox box exterior on desk"
-            data-lightbox="Completed Minecraft Jukebox showing the hand-colored laser-etched pixel grid, acoustic vent holes, and black edge reinforcement."
+            data-lightbox="Completed Minecraft Jukebox showing the hand-colored laser-etched pixel grid, acoustic vent holes, and black tape edge reinforcement."
           />
           <figcaption class="gallery-caption">
             <strong>Final Enclosure Exterior</strong>
@@ -1029,12 +1214,12 @@
         <figure class="gallery-item">
           <img
             src="IMG_20261208_102520_751.jpg"
-            alt="Internal mounting of MFRC522 RFID reader and IR sensor inside box"
-            data-lightbox="Interior view showing the MFRC522 RFID reader and IR obstacle avoidance sensor mounted on an internal cardboard baffle directly beneath the disc slot."
+            alt="Internal cardboard prop holding the MFRC522 RFID reader and IR sensor inside box"
+            data-lightbox="Interior view showing Ethan and Mary's cardboard prop positioning the MFRC522 RFID reader and IR sensor directly beneath the top disc slot."
           />
           <figcaption class="gallery-caption">
-            <strong>Internal Sensor Mount</strong>
-            MFRC522 reader and IR sensor positioned right under the top disc slot.
+            <strong>Cardboard RFID Prop</strong>
+            Ethan and Mary's internal cardboard mount holding the RFID and IR modules under the slot.
           </figcaption>
         </figure>
 
@@ -1077,12 +1262,12 @@
         <figure class="gallery-item">
           <img
             src="PXL_20261208_031416012.jpg"
-            alt="Laser-cut cardboard enclosure side panel with pierced acoustic holes"
-            data-lightbox="Finger-jointed cardboard enclosure side panel after manually piercing acoustic vent clusters into alternating pixel tiles to improve buzzer volume."
+            alt="Laser-cut cardboard enclosure side panel with castle-shaped joints and acoustic holes"
+            data-lightbox="Laser-cut cardboard enclosure showing the castle-shaped interlocking top edges, etched pixel grid, and pierced acoustic vent clusters."
           />
           <figcaption class="gallery-caption">
-            <strong>Acoustic Vent Modification</strong>
-            Hand-pierced sound holes added across the walls so the buzzers stay audible.
+            <strong>Castle Edges &amp; Acoustic Vents</strong>
+            Interlocking laser-cut tabs and hand-pierced sound holes across the walls.
           </figcaption>
         </figure>
 
@@ -1094,7 +1279,7 @@
           />
           <figcaption class="gallery-caption">
             <strong>Pixel-Art Finishing</strong>
-            Coloring the laser-etched grid by hand with markers.
+            Coloring the laser-etched square grid by hand with markers.
           </figcaption>
         </figure>
 
@@ -1105,8 +1290,8 @@
             data-lightbox="Final makerspace assembly aligning and securing the slotted top panel over the internal electronics."
           />
           <figcaption class="gallery-caption">
-            <strong>Top Slot Assembly</strong>
-            Fitting the slotted lid over the sensor baffle in the makerspace.
+            <strong>Team Assembly</strong>
+            Fitting the slotted lid over the sensor prop and reinforcing the seams.
           </figcaption>
         </figure>
       </div>
@@ -1556,7 +1741,7 @@ if __name__ == "__main__":
         <div class="timeline-item">
           <div class="timeline-week">Week 4 &mdash; Fabrication, Pivots &amp; Final Assembly</div>
           <p style="margin-bottom: 0;">
-            When the makerspace ran out of birch wood, we pivoted to laser-cut cardboard and scaled the cube down to 6.5&Prime; &times; 6.5&Prime; to match available stock while comfortably housing the breadboard and battery pack. After testing inside the sealed box, we added hand-pierced acoustic vent holes across the walls to boost buzzer volume and cut a bottom switch opening so the battery can be toggled without disassembling the box.
+            When the makerspace ran out of plywood and our original CAD layout proved too large for the remaining sheet stock, we revised the design to a 6.5&Prime; &times; 6.5&Prime; laser-cut cardboard cube with castle-shaped interlocking edges. All three teammates assembled the enclosure, adding Ethan and Mary's internal cardboard prop for the RFID reader, piercing acoustic vent holes across the walls to boost buzzer volume, and cutting a bottom switch opening to toggle the battery pack.
           </p>
         </div>
       </div>
@@ -1730,7 +1915,28 @@ if __name__ == "__main__":
       }
     });
 
-    // 3. Image Lightbox
+    // 3. AutoCAD Image Auto-Swap (keeps placeholder visible until MNE_Project_AutoCAD_Pic.png loads)
+    const autocadImg = document.getElementById("autocad-img");
+    const autocadPlaceholder = document.getElementById("autocad-placeholder");
+
+    function showAutocadImage() {
+      if (autocadImg.naturalWidth > 0) {
+        autocadImg.classList.remove("hidden");
+        autocadPlaceholder.classList.add("hidden");
+      }
+    }
+
+    autocadImg.addEventListener("load", showAutocadImage);
+    autocadImg.addEventListener("error", () => {
+      autocadImg.classList.add("hidden");
+      autocadPlaceholder.classList.remove("hidden");
+    });
+
+    if (autocadImg.complete && autocadImg.naturalWidth > 0) {
+      showAutocadImage();
+    }
+
+    // 4. Image Lightbox
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
     const lightboxCaption = document.getElementById("lightbox-caption");
