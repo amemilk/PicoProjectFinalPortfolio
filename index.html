@@ -48,7 +48,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(17, 19, 21, 0.88);
+      background: rgba(17, 19, 21, 0.9);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -106,7 +106,7 @@
     nav a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 500;
       transition: color 0.15s ease;
     }
@@ -123,8 +123,27 @@
     }
 
     section {
-      margin-bottom: 4rem;
-      scroll-margin-top: 4.5rem;
+      margin-bottom: 4.25rem;
+      scroll-margin-top: 4.75rem;
+    }
+
+    .checkpoint-section {
+      padding-top: 0.25rem;
+    }
+
+    .checkpoint-kicker {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--wood);
+      background: var(--wood-dim);
+      border: 1px solid rgba(197, 139, 82, 0.35);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.55rem;
     }
 
     h1, h2, h3 {
@@ -139,7 +158,7 @@
     }
 
     h2 {
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 700;
       margin-bottom: 1rem;
       display: flex;
@@ -157,9 +176,17 @@
     }
 
     h3 {
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 600;
       margin-bottom: 0.45rem;
+    }
+
+    .subsection-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f4f7fa;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
     }
 
     p {
@@ -292,6 +319,30 @@
       border-top: 1px solid var(--border);
     }
 
+    /* Callout Banners */
+    .problem-banner {
+      background: linear-gradient(135deg, rgba(197, 139, 82, 0.12), rgba(24, 27, 31, 0.96));
+      border: 1px solid rgba(197, 139, 82, 0.35);
+      border-left: 4px solid var(--wood);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .owned-banner {
+      background: linear-gradient(135deg, rgba(74, 222, 128, 0.1), rgba(24, 27, 31, 0.96));
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-left: 4px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .owned-banner h3,
+    .problem-banner h3 {
+      margin-bottom: 0.3rem;
+    }
+
     /* Cards & Grids */
     .grid-2 {
       display: grid;
@@ -359,6 +410,30 @@
 
     .detail-list strong {
       color: var(--text);
+    }
+
+    /* Checkpoint 1 Sketch & Flowchart Cards */
+    .artifact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .artifact-card img {
+      width: 100%;
+      height: 360px;
+      object-fit: contain;
+      background: #0d1014;
+      display: block;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .artifact-body {
+      padding: 1.15rem 1.25rem;
     }
 
     /* AutoCAD Frame & Placeholder */
@@ -1083,14 +1158,10 @@
         <span>MINECRAFT JUKEBOX</span>
       </a>
       <nav>
-        <a href="#overview">Overview</a>
-        <a href="#how-it-works">Software</a>
-        <a href="#wiring">Wiring</a>
-        <a href="#autocad">AutoCAD</a>
-        <a href="#demos">Demos</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#code">Code</a>
-        <a href="#process">Log</a>
+        <a href="#checkpoint-0">CP 0: Team &amp; Project</a>
+        <a href="#checkpoint-1">CP 1: Plan &amp; Sketches</a>
+        <a href="#checkpoint-2">CP 2: Electronics &amp; Code</a>
+        <a href="#final-showcase">Final Showcase</a>
         <a href="#ai-disclaimer">AI Disclosure</a>
       </nav>
     </div>
@@ -1122,9 +1193,9 @@
         </div>
 
         <div class="cta-row">
-          <a class="btn btn-primary" href="#demos">Watch Live Demos</a>
+          <a class="btn btn-primary" href="#demos">Watch Working Demos</a>
           <a class="btn btn-secondary" href="#code">Inspect Source Code</a>
-          <a class="btn btn-secondary" href="#ai-disclaimer">AI Disclosure</a>
+          <a class="btn btn-secondary" href="#checkpoint-1">View Plan &amp; Sketches</a>
         </div>
       </div>
 
@@ -1140,30 +1211,39 @@
       </div>
     </section>
 
-    <!-- Overview & Team -->
-    <section id="overview">
-      <h2>Project Overview &amp; Team</h2>
+    <!-- CHECKPOINT 0: TEAM & PROJECT -->
+    <section id="checkpoint-0" class="checkpoint-section">
+      <span class="checkpoint-kicker">Checkpoint 0 &bull; Team and Project</span>
+      <h2>Team MNE, Chosen Project &amp; Problem Statement</h2>
+
+      <div class="problem-banner">
+        <h3>The Problem It Solves</h3>
+        <p style="color: #d6dde6; margin-bottom: 0;">
+          Video game soundtracks like Minecraft's music discs normally exist only behind a screen. Our goal was to translate digital musical notation into Python code and physical hardware so Minecraft players can insert tangible 3D-printed discs into a real jukebox and hear virtual melodies play live—while solving the practical challenge of fitting two songs onto a single RFID disc using orientation sensing.
+        </p>
+      </div>
+
       <p>
-        Our goal was to bring virtual game music into physical hardware by converting standard MIDI files into compact binary tables that a Raspberry Pi Pico can stream in real time across three passive buzzers. Each of our three physical discs holds one RFID tag; pairing the RFID reader with an IR obstacle avoidance sensor doubles each disc's capacity to two songs (six tracks total) without needing extra tags. While each teammate led a primary subsystem, all three of us worked together on final assembly and integration.
+        We combined all three teammates' initial concepts into one unified design: placing the Raspberry Pi Pico and battery inside a pixel-grid jukebox enclosure, mounting the RFID reader beneath the top disc slot, and crafting three 3D-printed discs that trigger six total songs (two per disc) by pairing RFID scanning with an IR obstacle avoidance sensor. While each member owned a core subsystem, all three of us collaborated on final assembly and integration.
       </p>
 
       <div class="grid-3" style="margin-top: 1.25rem;">
         <div class="card">
-          <span class="badge badge-emerald">Software &amp; Logic</span>
+          <span class="badge badge-emerald">Owned Component: Python Code</span>
           <h3 style="margin-top: 0.6rem;">Nate Cheng <span class="author-tag">(Me)</span></h3>
           <p style="margin-bottom: 0;">
-            Raspberry Pi Pico MicroPython firmware, non-blocking 3-buzzer playback timer, RFID/IR state polling, MIDI-to-binary pipeline, and final box assembly.
+            Raspberry Pi Pico MicroPython firmware, non-blocking 3-buzzer playback timer, RFID/IR state polling, MIDI-to-binary song pipeline, and final box assembly.
           </p>
         </div>
         <div class="card">
-          <span class="badge badge-emerald">AutoCAD &amp; Physical Design</span>
+          <span class="badge badge-emerald">Owned Component: AutoCAD &amp; Physical Design</span>
           <h3 style="margin-top: 0.6rem;">Mary Nassour</h3>
           <p style="margin-bottom: 0;">
             AutoCAD enclosure layout, laser-cut panel sizing, 3D-printed pixel discs, internal RFID cardboard prop (with Ethan), pixel-art coloring, and final assembly.
           </p>
         </div>
         <div class="card">
-          <span class="badge badge-emerald">Wiring &amp; Electronics</span>
+          <span class="badge badge-emerald">Owned Component: Wiring &amp; Electronics</span>
           <h3 style="margin-top: 0.6rem;">Ethan Catindig</h3>
           <p style="margin-bottom: 0;">
             Breadboard wiring, RFID header soldering, 5V transistor-driven buzzer stages, SPI and sensor routing, internal cardboard RFID prop (with Mary), and final assembly.
@@ -1172,9 +1252,201 @@
       </div>
     </section>
 
-    <!-- How It Works (Software & Logic) -->
-    <section id="how-it-works">
-      <h2>Software Architecture &amp; Dual-Track Logic</h2>
+    <!-- CHECKPOINT 1: PROJECT PLAN -->
+    <section id="checkpoint-1" class="checkpoint-section">
+      <span class="checkpoint-kicker">Checkpoint 1 &bull; Project Plan</span>
+      <h2>Project Plan, Rough Enclosure Sketch &amp; Flowchart</h2>
+      <p>
+        Before building hardware or writing code, we mapped out a four-week milestone plan, sketched the exterior and internal layout to assign physical ownership, and drew an initial software flowchart to structure how the Pico would read RFID tags and play notes.
+      </p>
+
+      <!-- Hand-Drawn Sketch & Flowchart -->
+      <div class="grid-2" style="margin-top: 1.25rem; margin-bottom: 1.75rem;">
+        <article class="artifact-card">
+          <img
+            src="image5.jpg"
+            alt="Hand-drawn rough sketch of the Minecraft Jukebox outside and inside layout"
+            data-lightbox="Rough enclosure sketch by Mary, Nate, and Ethan showing the Outside pixel-grid cube and three music discs (Mary), plus the Inside view with the top-mounted RFID sensor housing (Ethan) and bottom Pico + battery layout (Nate)."
+          />
+          <div class="artifact-body">
+            <span class="badge">Hand-Drawn Rough Sketch</span>
+            <h3 style="margin-top: 0.55rem;">Outside &amp; Inside Enclosure Concept</h3>
+            <p style="margin-bottom: 0; font-size: 0.9rem;">
+              Our initial paper sketch splits the jukebox into <strong>Outside</strong> and <strong>Inside</strong> views and labels how each teammate's idea fit together: Mary's checkered pixel-art exterior and three 3D-printed discs (<code>X3</code>) with a top disc slot, Ethan's sensor housing mounted directly beneath the slot, and Nate's Raspberry Pi Pico and battery bank seated on the base floor. Click to zoom.
+            </p>
+          </div>
+        </article>
+
+        <article class="artifact-card">
+          <img
+            src="image1.jpg"
+            alt="Original hand-drawn algorithm flowchart for RFID song playback"
+            data-lightbox="Original hand-drawn flowchart showing song initialization, the infinite RFID polling loop, invalid-tag retry path, song lookup, and music playback."
+          />
+          <div class="artifact-body">
+            <span class="badge">Hand-Drawn Flowchart</span>
+            <h3 style="margin-top: 0.55rem;">Original Software Logic &amp; Evolution</h3>
+            <p style="margin-bottom: 0; font-size: 0.9rem;">
+              Our original flowchart planned to initialize songs as a 2D list of notes and timings, loop forever checking the RFID reader (retrying on invalid scans), match valid UIDs to a song, and wait until the track ended. In the final build, we upgraded this into 7-byte <code>.bin</code> streaming, added the IR flip check on <code>GP28</code>, and replaced the blocking wait with a non-blocking timer loop so flipping or pulling a disc switches songs instantly. Click to zoom.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- 4-Week Project Plan & Milestone Log -->
+      <h3 class="subsection-title" style="margin-top: 0;">4-Week Project Plan &amp; Milestone Progress</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-week">Week 1 &mdash; Problem Definition &amp; Design Notebook</div>
+          <p style="margin-bottom: 0;">
+            Defined the goal of translating virtual Minecraft music into physical hardware, set up the team digital design notebook, and established component requirements.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 2 &mdash; Combined Architecture &amp; Dual-Track Plan</div>
+          <p style="margin-bottom: 0;">
+            Combined our sketches into the final layout (Pico inside base, RFID under top lid, 3 pixel discs), finalized the plan to encode two songs per disc using an optical sensor alongside RFID, and completed peer review for team Musical Maniacs.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 3 &mdash; Subsystem Build, Wiring &amp; Bench Prototype</div>
+          <p style="margin-bottom: 0;">
+            Ethan completed breadboard wiring, header soldering, and 5V transistor-and-resistor buzzer stages; Mary drafted the AutoCAD enclosure panels; Nate built the MicroPython playback loop and MIDI-to-binary parser. Presented the working bench prototype and reviewed three peer teams.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 4 &mdash; Laser Cutting, Material Revision &amp; Integration</div>
+          <p style="margin-bottom: 0;">
+            Revised the AutoCAD enclosure to a 6.5&Prime; &times; 6.5&Prime; cardboard cube after the makerspace ran out of plywood, 3D-printed the discs, and assembled the final jukebox together—adding Ethan and Mary's internal cardboard RFID prop, poked sound vents, and a bottom battery switch cutout.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKPOINT 2: ELECTRONICS & CODE -->
+    <section id="checkpoint-2" class="checkpoint-section">
+      <span class="checkpoint-kicker">Checkpoint 2 &bull; Electronics and Code</span>
+      <h2>Wiring, Firmware, Testing &amp; Owned Component</h2>
+
+      <div class="owned-banner">
+        <h3>My Owned Component: Raspberry Pi Pico Python Firmware &amp; Song Pipeline</h3>
+        <p style="color: #d6dde6; margin-bottom: 0;">
+          As the software lead on Group MNE, I owned the MicroPython code running on the Raspberry Pi Pico (<code>PicoProject.py</code> / <code>main.py</code>) and the binary song pipeline (<code>MIDI_Parser.py</code>). My focus was getting three passive buzzers to play accurate 3-note melodies simultaneously while still polling the RFID reader and IR obstacle sensor every 100 ms without stalling playback.
+        </p>
+      </div>
+
+      <!-- Wiring Breakdown -->
+      <h3 class="subsection-title" style="margin-top: 0;">Electronics &amp; Wiring Breakdown</h3>
+      <p>
+        All electronics sit on a single breadboard anchored at the bottom of the enclosure, while longer jumper leads carry power and signal lines up to the RFID and IR modules beneath the top disc slot. Every component shares a common ground (<code>GND</code>) rail tied to the Raspberry Pi Pico.
+      </p>
+
+      <div class="grid-2" style="margin-top: 1rem; margin-bottom: 1.5rem;">
+        <div class="card">
+          <h3>Power &amp; Ground Distribution</h3>
+          <p style="margin-bottom: 0;">
+            A portable USB battery bank feeds <code>5V</code> into the Pico's Micro-USB port so the jukebox runs completely untethered. From there, the breadboard splits power into two rails: the Pico's regulated <code>3.3V</code> output powers the RFID reader and IR sensor to match 3.3V GPIO logic, while the <code>5V</code> supply drives the buzzer array for higher audio output.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>5V Transistor-Driven Buzzer Array</h3>
+          <p style="margin-bottom: 0;">
+            Standard 3.3V GPIO pins can only supply a small amount of current, which left the buzzers too quiet when powered directly off the pins. To boost loudness, <strong>Ethan wired each passive buzzer to a <code>5V</code> supply through a transistor and resistor</strong>. The Pico's PWM pins (<code>GP6</code>, <code>GP8</code>, <code>GP10</code>) feed through each resistor into the transistor's base, rapidly switching the 5V path at the note's frequency so all three buzzers play loud 3-note melodies without overloading the Pico.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>MFRC522 RFID Reader (SPI Bus)</h3>
+          <p style="margin-bottom: 0;">
+            After soldering header pins onto the MFRC522 board, we wired it to the Pico's SPI bus using five digital lines: <code>SCK</code> (<code>GP18</code>) sets the data clock, <code>MOSI</code> (<code>GP19</code>) sends commands from the Pico, <code>MISO</code> (<code>GP16</code>) returns the 4-byte tag UID, <code>CS</code> (<code>GP17</code>) enables the reader on the bus, and <code>RST</code> (<code>GP20</code>) handles hardware resets.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>IR Obstacle Avoidance Sensor (Digital In)</h3>
+          <p style="margin-bottom: 0;">
+            The IR module requires only three wires: <code>3.3V</code>, <code>GND</code>, and a single signal line to <code>GP28</code> configured as a digital input. Its onboard infrared emitter and photodiode compare reflected IR against a set threshold, pulling <code>GP28</code> low (<code>0</code>) when the disc blocks the beam and high (<code>1</code>) when clear.
+          </p>
+        </div>
+      </div>
+
+      <!-- Breadboard Wiring Photos -->
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <figure class="gallery-item">
+          <img
+            src="IMG_20261208_102524_658.jpg"
+            alt="Full powered breadboard circuit on workbench next to white 3D-printed disc"
+            data-lightbox="Powered bench prototype showing the Raspberry Pi Pico, three 5V transistor-driven passive buzzers, MFRC522 RFID reader, IR sensor, and white 3D-printed disc."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Powered Bench Prototype</strong>
+            Pico, 3 transistor-driven buzzers, RFID module, and IR sensor wired for bench testing.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img
+            src="PXL_20261208_031410862.jpg"
+            alt="Overhead shot of breadboard wiring and jumper harness"
+            data-lightbox="Overhead view of the breadboard wiring harness connecting the Raspberry Pi Pico to the SPI RFID reader, IR sensor, and 5V transistor-switched buzzer stages."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Breadboard Wiring Harness</strong>
+            Jumper routing from Pico GPIO headers to the SPI RFID and transistor buzzer circuits.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Pinout Table -->
+      <h3 style="margin-bottom: 0.75rem;">Pinout &amp; Component Reference</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Qty</th>
+              <th>Raspberry Pi Pico Pins</th>
+              <th>Signal / Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Raspberry Pi Pico</strong></td>
+              <td>1</td>
+              <td>Micro-USB 5V Input &rarr; 5V / 3.3V Rails &amp; GND</td>
+              <td>Runs MicroPython playback loop, 5 ms hardware timer, and sensor polling</td>
+            </tr>
+            <tr>
+              <td><strong>Passive Buzzers + Transistors &amp; Resistors</strong></td>
+              <td>3</td>
+              <td><code>GP6</code>, <code>GP8</code>, <code>GP10</code> &rarr; Resistor &rarr; Transistor Base (<code>5V</code> + <code>GND</code>)</td>
+              <td>3 independent PWM-switched 5V driver stages for louder 3-note melodies</td>
+            </tr>
+            <tr>
+              <td><strong>MFRC522 RFID Reader</strong></td>
+              <td>1</td>
+              <td><code>SCK=GP18</code>, <code>MOSI=GP19</code>, <code>MISO=GP16</code>, <code>CS=GP17</code>, <code>RST=GP20</code>, <code>3.3V</code>, <code>GND</code></td>
+              <td>SPI communication polling disc UIDs every 100 ms</td>
+            </tr>
+            <tr>
+              <td><strong>IR Obstacle Avoidance Module</strong></td>
+              <td>1</td>
+              <td><code>OUT=GP28</code>, <code>3.3V</code>, <code>GND</code></td>
+              <td>Digital input (<code>0</code> blocked / <code>1</code> clear) selecting Song 0 or Song 1 per disc</td>
+            </tr>
+            <tr>
+              <td><strong>Portable Battery Bank</strong></td>
+              <td>1</td>
+              <td>Micro-USB to Pico</td>
+              <td>Taped to enclosure base with a bottom cutout to toggle power</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Software Architecture & Interactive Track Preview -->
+      <h3 class="subsection-title">Software Architecture &amp; Dual-Track Logic</h3>
       <div class="grid-2">
         <div class="card">
           <h3>1. Dual-Song Disc Detection</h3>
@@ -1248,333 +1520,63 @@
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Wiring Section -->
-    <section id="wiring">
-      <h2>Electronics &amp; Wiring Breakdown</h2>
-      <p>
-        All electronics run on a single breadboard inside the box, anchored at the base while longer jumper leads carry power and signal lines up to the RFID and IR modules under the top disc slot. Every component shares a common ground (<code>GND</code>) rail tied to the Raspberry Pi Pico.
-      </p>
+      <!-- Source Code -->
+      <div id="code" style="scroll-margin-top: 4.75rem;">
+        <h3 class="subsection-title">Source Code</h3>
+        <p>
+          Click either script button below to switch between the Raspberry Pi Pico MicroPython runtime and the desktop MIDI-to-binary converter.
+        </p>
 
-      <div class="grid-2" style="margin-top: 1.15rem; margin-bottom: 1.5rem;">
-        <div class="card">
-          <h3>Power &amp; Ground Distribution</h3>
-          <p style="margin-bottom: 0;">
-            A portable USB battery bank feeds <code>5V</code> into the Pico's Micro-USB port so the jukebox runs completely untethered. From there, the breadboard splits power into two rails: the Pico's regulated <code>3.3V</code> output powers the RFID reader and IR sensor to match 3.3V GPIO logic, while the <code>5V</code> supply drives the buzzer array for higher audio output.
-          </p>
+        <div class="code-note">
+          <strong>Final Production Note:</strong> Our final submitted <code>main.py</code> stayed on the Raspberry Pi Pico we turned in. Compared to the backup below, it included the third black disc's RFID UID mapped to <em>Gummy Bear</em> (blocked) and the <em>Minecraft Theme</em> (clear), and ran without any high-note damper.
         </div>
 
-        <div class="card">
-          <h3>5V Transistor-Driven Buzzer Array</h3>
-          <p style="margin-bottom: 0;">
-            Standard 3.3V GPIO pins can only supply a small amount of current, which left the buzzers too quiet when powered directly off the pins. To boost loudness, <strong>Ethan wired each passive buzzer to a <code>5V</code> supply through a transistor and resistor</strong>. The Pico's PWM pins (<code>GP6</code>, <code>GP8</code>, <code>GP10</code>) feed through each resistor into the transistor's base, rapidly switching the 5V path at the note's frequency so all three buzzers play loud 3-note melodies without overloading the Pico.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>MFRC522 RFID Reader (SPI Bus)</h3>
-          <p style="margin-bottom: 0;">
-            After soldering header pins onto the MFRC522 board, we wired it to the Pico's SPI bus using five digital lines: <code>SCK</code> (<code>GP18</code>) sets the data clock, <code>MOSI</code> (<code>GP19</code>) sends commands from the Pico, <code>MISO</code> (<code>GP16</code>) returns the 4-byte tag UID, <code>CS</code> (<code>GP17</code>) enables the reader on the bus, and <code>RST</code> (<code>GP20</code>) handles hardware resets.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>IR Obstacle Avoidance Sensor (Digital In)</h3>
-          <p style="margin-bottom: 0;">
-            The IR module requires only three wires: <code>3.3V</code>, <code>GND</code>, and a single signal line to <code>GP28</code> configured as a digital input. Its onboard infrared emitter and photodiode compare reflected IR against a set threshold, pulling <code>GP28</code> low (<code>0</code>) when the disc blocks the beam and high (<code>1</code>) when clear.
-          </p>
-        </div>
-      </div>
-
-      <h3 style="margin-bottom: 0.75rem;">Pinout &amp; Component Reference</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Component</th>
-              <th>Qty</th>
-              <th>Raspberry Pi Pico Pins</th>
-              <th>Signal / Role</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Raspberry Pi Pico</strong></td>
-              <td>1</td>
-              <td>Micro-USB 5V Input &rarr; 5V / 3.3V Rails &amp; GND</td>
-              <td>Runs MicroPython playback loop, 5 ms hardware timer, and sensor polling</td>
-            </tr>
-            <tr>
-              <td><strong>Passive Buzzers + Transistors &amp; Resistors</strong></td>
-              <td>3</td>
-              <td><code>GP6</code>, <code>GP8</code>, <code>GP10</code> &rarr; Resistor &rarr; Transistor Base (<code>5V</code> + <code>GND</code>)</td>
-              <td>3 independent PWM-switched 5V driver stages for louder 3-note melodies</td>
-            </tr>
-            <tr>
-              <td><strong>MFRC522 RFID Reader</strong></td>
-              <td>1</td>
-              <td><code>SCK=GP18</code>, <code>MOSI=GP19</code>, <code>MISO=GP16</code>, <code>CS=GP17</code>, <code>RST=GP20</code>, <code>3.3V</code>, <code>GND</code></td>
-              <td>SPI communication polling disc UIDs every 100 ms</td>
-            </tr>
-            <tr>
-              <td><strong>IR Obstacle Avoidance Module</strong></td>
-              <td>1</td>
-              <td><code>OUT=GP28</code>, <code>3.3V</code>, <code>GND</code></td>
-              <td>Digital input (<code>0</code> blocked / <code>1</code> clear) selecting Song 0 or Song 1 per disc</td>
-            </tr>
-            <tr>
-              <td><strong>Portable Battery Bank</strong></td>
-              <td>1</td>
-              <td>Micro-USB to Pico</td>
-              <td>Taped to enclosure base with a bottom cutout to toggle power</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- AutoCAD & Enclosure Design -->
-    <section id="autocad">
-      <h2>AutoCAD, Laser Cutting &amp; Assembly</h2>
-      <div class="grid-2">
-        <div class="card">
-          <span class="badge badge-amber">Revised for Makerspace Stock</span>
-          <h3 style="margin-top: 0.6rem;">CAD Layout, Material Compromise &amp; Build</h3>
-          <p>
-            We drafted the entire enclosure in <strong>AutoCAD</strong> so the laser cutter could fabricate all six walls directly from flat sheets. Our original design was larger and intended for <strong>plywood</strong>, but when we went to cut, the original layout was too large and the makerspace had run out of plywood. To finish on schedule with the available materials, we revised the CAD drawing, scaled the cube down to <strong>6.5&Prime; &times; 6.5&Prime;</strong>, and laser-cut it out of cardboard instead.
-          </p>
-          <ul class="detail-list">
-            <li><strong>Laser-Cut Grids &amp; Top Slot:</strong> The laser cutter etched the Minecraft square pixel grid onto each face and cut the rectangular disc slot cleanly out of the top panel.</li>
-            <li><strong>Castle-Shaped Interlocking Edges:</strong> Every panel perimeter was cut with alternating tabs and notches (a castle/finger-joint profile) so the walls slotted together structurally before we reinforced the outer seams with black tape.</li>
-            <li><strong>Internal Cardboard RFID Prop:</strong> Because RFID tags need to sit close to the reader coil, <strong>Ethan and Mary</strong> came up with the idea of propping the MFRC522 reader and IR sensor on an angled piece of cardboard inside the box right below the top slot.</li>
-            <li><strong>Cardboard as a Blessing in Disguise:</strong> Once sealed, the box muffled the buzzers because we hadn't designed sound vents into the original CAD file. Having cardboard walls ended up being a blessing in disguise—we were able to easily poke clusters of holes straight through the etched squares so the sound could escape cleanly, whereas modifying solid plywood after cutting would have been far harder.</li>
-            <li><strong>Team Assembly:</strong> All three teammates assembled the finished unit together, coloring the pixel grid, reinforcing the seams, and cutting a bottom opening to reach the battery power switch.</li>
-          </ul>
-        </div>
-
-        <div class="cad-frame">
-          <img
-            id="autocad-img"
-            src="MNE_Project_AutoCAD_Pic.png"
-            alt="AutoCAD laser-cutting layout for the Minecraft Jukebox enclosure"
-            data-lightbox="AutoCAD laser-cutting layout for the Minecraft Jukebox enclosure, showing the etched square grids, top slot, and castle-shaped interlocking edges."
-            class="hidden"
-          />
-          <div id="autocad-placeholder" class="cad-placeholder">
-            <span class="cad-badge">AUTOCAD PREVIEW</span>
-            <strong>MNE_Project_AutoCAD_Pic.png</strong>
-            <span>Drop <code>MNE_Project_AutoCAD_Pic.png</code> into the root of your GitHub Pages repository and this placeholder will automatically display your CAD drawing.</span>
-          </div>
-          <div class="hero-caption">
-            AutoCAD laser-cutting layout (<code>MNE_Project_AutoCAD_Pic.png</code>). Click to zoom.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Video Demos -->
-    <section id="demos">
-      <h2>Working Demos</h2>
-      <p>
-        Both clips show the completed enclosure running untethered off the internal battery pack. Turn audio on to hear the 3-note melodies and instant track switching when flipping a disc.
-      </p>
-
-      <div class="grid-2" style="margin-top: 1rem;">
-        <div class="video-card">
-          <div class="video-embed-wrap">
-            <iframe
-              src="https://www.youtube.com/embed/M1QX9x2uOz8"
-              title="Minecraft JukeBox Multi-Disc Demonstration"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
-          <div class="video-info">
-            <h3>Multi-Disc Playback Demonstration</h3>
-            <p style="margin-bottom: 0; font-size: 0.88rem;">
-              Cycles through both sides of the white and black discs, demonstrating track start, orientation flip detection, 3-note melodies, and clean playback stop upon removal.
-            </p>
-            <a class="yt-link" href="https://youtube.com/shorts/M1QX9x2uOz8" target="_blank" rel="noopener noreferrer">Watch on YouTube &rarr;</a>
-          </div>
-        </div>
-
-        <div class="video-card">
-          <video controls playsinline preload="metadata">
-            <source src="VID_20261208_102442_693.mp4" type="video/mp4" />
-            Your browser does not support embedded MP4 playback.
-          </video>
-          <div class="video-info">
-            <h3>Close-Up Top-Slot Flip Test</h3>
-            <p style="margin-bottom: 0; font-size: 0.88rem;">
-              Close-up view of a black 3D-printed disc inserted into the top slot, pulled out, flipped 180&deg;, and reinserted to immediately trigger the second song on the same RFID tag.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Build Gallery -->
-    <section id="gallery">
-      <h2>Build &amp; Hardware Gallery</h2>
-      <p>Click any photo to view full size.</p>
-
-      <div class="gallery-grid" style="margin-top: 1rem;">
-        <figure class="gallery-item">
-          <img
-            src="IMG_20261208_102519_217.jpg"
-            alt="Completed Minecraft Jukebox box exterior on desk"
-            data-lightbox="Completed Minecraft Jukebox showing the hand-colored laser-etched pixel grid, poked acoustic vent holes, and black tape edge reinforcement."
-          />
-          <figcaption class="gallery-caption">
-            <strong>Final Enclosure Exterior</strong>
-            6.5&Prime; &times; 6.5&Prime; cardboard cube with etched pixel grid and sound vents.
-          </figcaption>
-        </figure>
-
-        <figure class="gallery-item">
-          <img
-            src="IMG_20261208_102520_751.jpg"
-            alt="Internal cardboard prop holding the MFRC522 RFID reader and IR sensor inside box"
-            data-lightbox="Interior view showing Ethan and Mary's cardboard prop positioning the MFRC522 RFID reader and IR sensor directly beneath the top disc slot."
-          />
-          <figcaption class="gallery-caption">
-            <strong>Cardboard RFID Prop</strong>
-            Ethan and Mary's internal cardboard mount holding the RFID and IR modules under the slot.
-          </figcaption>
-        </figure>
-
-        <figure class="gallery-item">
-          <img
-            src="IMG_20261208_102524_658.jpg"
-            alt="Full powered breadboard circuit on workbench next to white 3D-printed disc"
-            data-lightbox="Powered bench test showing the Raspberry Pi Pico, three transistor-driven passive buzzers, MFRC522 reader, IR sensor, and white 3D-printed pixel disc."
-          />
-          <figcaption class="gallery-caption">
-            <strong>Powered Bench Prototype</strong>
-            Pico, 3 transistor-driven buzzers, RFID module, and IR sensor wired for testing.
-          </figcaption>
-        </figure>
-
-        <figure class="gallery-item">
-          <img
-            src="PXL_20261208_031410862.jpg"
-            alt="Overhead shot of breadboard wiring and jumper harness"
-            data-lightbox="Overhead view of the breadboard wiring harness connecting the Raspberry Pi Pico to the RFID reader, IR sensor, and 5V transistor-switched buzzer circuits."
-          />
-          <figcaption class="gallery-caption">
-            <strong>Breadboard Wiring Harness</strong>
-            Jumper routing from Pico GPIO headers to the SPI RFID and transistor buzzer drivers.
-          </figcaption>
-        </figure>
-
-        <figure class="gallery-item">
-          <img
-            src="PXL_20261208_031412919.jpg"
-            alt="Portable battery bank taped inside the bottom of the enclosure"
-            data-lightbox="Portable battery bank secured to the bottom floor of the enclosure with a routed micro-USB cable and bottom switch cutout."
-          />
-          <figcaption class="gallery-caption">
-            <strong>Internal Battery Mounting</strong>
-            Power bank secured at the base with an external bottom power-button cutout.
-          </figcaption>
-        </figure>
-
-        <figure class="gallery-item">
-          <img
-            src="PXL_20261208_031416012.jpg"
-            alt="Laser-cut cardboard enclosure side panel with castle-shaped joints and acoustic holes"
-            data-lightbox="Laser-cut cardboard enclosure showing the castle-shaped interlocking top edges, etched pixel grid, and poked acoustic vent clusters."
-          />
-          <figcaption class="gallery-caption">
-            <strong>Castle Edges &amp; Acoustic Vents</strong>
-            Interlocking laser-cut tabs and poked sound holes across the cardboard walls.
-          </figcaption>
-        </figure>
-
-        <figure class="gallery-item">
-          <img
-            src="PXL_20261208_031408609.jpg"
-            alt="Hand-coloring the pixel grid on the cardboard jukebox"
-            data-lightbox="Coloring individual laser-etched squares with brown art markers to replicate the Minecraft jukebox texture."
-          />
-          <figcaption class="gallery-caption">
-            <strong>Pixel-Art Finishing</strong>
-            Coloring the laser-etched square grid by hand with markers.
-          </figcaption>
-        </figure>
-
-        <figure class="gallery-item">
-          <img
-            src="PXL_20261208_033339716.jpg"
-            alt="Team assembling the top disc-slot lid in the makerspace"
-            data-lightbox="Final makerspace assembly aligning and securing the slotted top panel over the internal electronics."
-          />
-          <figcaption class="gallery-caption">
-            <strong>Team Assembly</strong>
-            Fitting the slotted lid over the sensor prop and reinforcing the seams.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Source Code -->
-    <section id="code">
-      <h2>Source Code</h2>
-      <p>
-        Click either script button below to switch between the Raspberry Pi Pico MicroPython runtime and the desktop MIDI-to-binary converter.
-      </p>
-
-      <div class="code-note">
-        <strong>Final Production Note:</strong> Our final submitted <code>main.py</code> stayed on the Raspberry Pi Pico we turned in. Compared to the backup below, it included the third black disc's RFID UID mapped to <em>Gummy Bear</em> (blocked) and the <em>Minecraft Theme</em> (clear).
-      </div>
-
-      <div class="script-switcher-bar">
-        <span class="switcher-prompt">Click a script to view its code:</span>
-        <div class="code-tabs" role="tablist" aria-label="Source code files">
-          <button class="code-tab active" type="button" role="tab" aria-selected="true" data-tab="pico">
-            <span class="tab-left">
-              <span class="tab-dot" aria-hidden="true"></span>
-              <span>
-                <span class="tab-file">PicoProject.py</span>
-                <span class="tab-desc">Raspberry Pi Pico MicroPython Firmware</span>
+        <div class="script-switcher-bar">
+          <span class="switcher-prompt">Click a script to view its code:</span>
+          <div class="code-tabs" role="tablist" aria-label="Source code files">
+            <button class="code-tab active" type="button" role="tab" aria-selected="true" data-tab="pico">
+              <span class="tab-left">
+                <span class="tab-dot" aria-hidden="true"></span>
+                <span>
+                  <span class="tab-file">PicoProject.py</span>
+                  <span class="tab-desc">Raspberry Pi Pico MicroPython Firmware</span>
+                </span>
               </span>
-            </span>
-            <span class="tab-pill">Viewing</span>
-          </button>
+              <span class="tab-pill">Viewing</span>
+            </button>
 
-          <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="parser">
-            <span class="tab-left">
-              <span class="tab-dot" aria-hidden="true"></span>
-              <span>
-                <span class="tab-file">MIDI_Parser.py</span>
-                <span class="tab-desc">Desktop MIDI-to-Binary Converter</span>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="parser">
+              <span class="tab-left">
+                <span class="tab-dot" aria-hidden="true"></span>
+                <span>
+                  <span class="tab-file">MIDI_Parser.py</span>
+                  <span class="tab-desc">Desktop MIDI-to-Binary Converter</span>
+                </span>
               </span>
-            </span>
-            <span class="tab-pill">Click to View</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="code-shell">
-        <div class="code-header">
-          <div class="editor-meta">
-            <span class="window-dots" aria-hidden="true">
-              <span class="dot-red"></span>
-              <span class="dot-yellow"></span>
-              <span class="dot-green"></span>
-            </span>
-            <span class="active-filename" id="active-filename">PicoProject.py</span>
-            <span class="line-count" id="line-count"></span>
-          </div>
-          <div class="code-actions">
-            <span class="badge badge-amber" id="code-authorship">Human + AI Assisted</span>
-            <button class="copy-btn" type="button" id="copy-code-btn">Copy Code</button>
+              <span class="tab-pill">Click to View</span>
+            </button>
           </div>
         </div>
 
-        <pre id="panel-pico"><code class="code-block">from machine import Pin, PWM, Timer
+        <div class="code-shell">
+          <div class="code-header">
+            <div class="editor-meta">
+              <span class="window-dots" aria-hidden="true">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+              </span>
+              <span class="active-filename" id="active-filename">PicoProject.py</span>
+              <span class="line-count" id="line-count"></span>
+            </div>
+            <div class="code-actions">
+              <span class="badge badge-amber" id="code-authorship">Human + AI Assisted</span>
+              <button class="copy-btn" type="button" id="copy-code-btn">Copy Code</button>
+            </div>
+          </div>
+
+          <pre id="panel-pico"><code class="code-block">from machine import Pin, PWM, Timer
 from RFID_SENSOR_REAL import MFRC522
 import time
 import struct #Converts between Python values and binary data
@@ -1730,7 +1732,7 @@ while True:
             last = None
             end_song()</code></pre>
 
-        <pre id="panel-parser" class="hidden"><code class="code-block">import os
+          <pre id="panel-parser" class="hidden"><code class="code-block">import os
 import struct
 import tkinter as tk
 from tkinter import filedialog
@@ -1969,41 +1971,11 @@ def main():
 
 if __name__ == "__main__":
   main()</code></pre>
-      </div>
-    </section>
-
-    <!-- Design Process & Testing Log -->
-    <section id="process">
-      <h2>Design Process, Adaptations &amp; Testing</h2>
-
-      <div class="timeline" style="margin-bottom: 1.75rem;">
-        <div class="timeline-item">
-          <div class="timeline-week">Week 1 &mdash; Concept &amp; Notebook Setup</div>
-          <p style="margin-bottom: 0;">
-            Defined the goal of translating virtual Minecraft music into physical hardware and set up the team digital design notebook.
-          </p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-week">Week 2 &mdash; Dual-Track Disc Concept &amp; Peer Review</div>
-          <p style="margin-bottom: 0;">
-            Combined team concepts to place the Pico inside the jukebox, mount the reader beneath the top slot, and pair optical detection with RFID to store two songs per disc.
-          </p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-week">Week 3 &mdash; Wiring, Soldering, CAD &amp; Firmware</div>
-          <p style="margin-bottom: 0;">
-            Ethan completed breadboard wiring and soldering—upgrading the buzzers to 5V transistor-and-resistor driver circuits for more volume—Mary developed the AutoCAD enclosure drawings, and Nate finished the MicroPython playback loop and binary song parser. Presented the working bench prototype and reviewed three peer teams.
-          </p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-week">Week 4 &mdash; Fabrication, Pivots &amp; Final Assembly</div>
-          <p style="margin-bottom: 0;">
-            When the makerspace ran out of plywood and our original CAD layout proved too large for the remaining sheet stock, we revised the design to a 6.5&Prime; &times; 6.5&Prime; laser-cut cardboard cube with castle-shaped interlocking edges. All three teammates assembled the enclosure, adding Ethan and Mary's internal cardboard prop for the RFID reader, poking acoustic vent holes through the cardboard walls so the sound could escape, and cutting a bottom switch opening to toggle the battery pack.
-          </p>
         </div>
       </div>
 
-      <h3 style="margin-bottom: 0.75rem;">Coding &amp; Hardware Testing Log (Dec 2)</h3>
+      <!-- Coding & Hardware Testing Log -->
+      <h3 class="subsection-title">Coding &amp; Hardware Testing Log (Dec 2)</h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -2050,6 +2022,169 @@ if __name__ == "__main__":
       </div>
     </section>
 
+    <!-- FINAL SHOWCASE: FINISHED PROJECT -->
+    <section id="final-showcase" class="checkpoint-section">
+      <span class="checkpoint-kicker">Final Showcase &bull; Finished Project</span>
+      <h2>AutoCAD Enclosure, Assembled Build &amp; Working Demos</h2>
+
+      <!-- AutoCAD & Enclosure Design -->
+      <h3 class="subsection-title" style="margin-top: 0.25rem;">1. AutoCAD Enclosure Design &amp; Laser Cutting</h3>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge badge-amber">Revised for Makerspace Stock</span>
+          <h3 style="margin-top: 0.6rem;">CAD Layout, Material Compromise &amp; Build</h3>
+          <p>
+            We drafted all six walls in <strong>AutoCAD</strong> inside a <code>23.5&Prime; &times; 18&Prime;</code> sheet boundary so the laser cutter could fabricate every panel in one pass. Our original design was larger and intended for <strong>plywood</strong>, but when we went to cut, the original layout was too large and the makerspace had run out of plywood. To finish on schedule with the available stock, we revised the CAD drawing, scaled the cube down to <strong>6.5&Prime; &times; 6.5&Prime;</strong>, and laser-cut it out of cardboard instead.
+          </p>
+          <ul class="detail-list">
+            <li><strong>Laser-Cut Grids &amp; Top Slot:</strong> Blue vector paths etched the 5&times;5 Minecraft pixel grid onto the four side faces, while red cut paths sliced out the panels and the rectangular top disc slot.</li>
+            <li><strong>Castle-Shaped Interlocking Edges:</strong> Every panel edge was cut with alternating tabs and notches (a castle/finger-joint profile) so the walls slotted together structurally before we reinforced the outer seams with black tape.</li>
+            <li><strong>Internal Cardboard RFID Prop:</strong> Because RFID tags need to sit close to the reader coil, <strong>Ethan and Mary</strong> came up with the idea of propping the MFRC522 reader and IR sensor on an angled piece of cardboard inside the box right below the top slot.</li>
+            <li><strong>Cardboard as a Blessing in Disguise:</strong> Once sealed, the box muffled the buzzers because we hadn't designed sound vents into the original CAD file. Having cardboard walls ended up being a blessing in disguise—we were able to easily poke clusters of holes straight through the etched squares so the sound could escape cleanly, whereas modifying solid plywood after cutting would have been far harder.</li>
+            <li><strong>Team Assembly:</strong> All three teammates assembled the finished unit together, coloring the pixel grid, reinforcing the seams, and cutting a bottom opening to reach the battery power switch.</li>
+          </ul>
+        </div>
+
+        <div class="cad-frame">
+          <img
+            id="autocad-img"
+            src="MNE_Project_AutoCAD_Pic.png"
+            alt="AutoCAD laser-cutting layout for the Minecraft Jukebox enclosure"
+            data-lightbox="AutoCAD laser-cutting layout (23.5 in x 18 in sheet) showing six 6.5 in x 6.5 in panels with red cut paths, castle-shaped interlocking edges, blue 5x5 etched grids, and the top disc slot."
+            class="hidden"
+          />
+          <div id="autocad-placeholder" class="cad-placeholder">
+            <span class="cad-badge">AUTOCAD PREVIEW</span>
+            <strong>MNE_Project_AutoCAD_Pic.png</strong>
+            <span>Drop <code>MNE_Project_AutoCAD_Pic.png</code> into the root of your GitHub Pages repository and this placeholder will automatically display your CAD drawing.</span>
+          </div>
+          <div class="hero-caption">
+            AutoCAD laser-cutting layout (<code>MNE_Project_AutoCAD_Pic.png</code>). Click to zoom.
+          </div>
+        </div>
+      </div>
+
+      <!-- Laser-Cut Enclosure with Electronics Installed -->
+      <h3 class="subsection-title">2. Laser-Cut Enclosure with Electronics Installed</h3>
+      <p>Click any photo to view full size.</p>
+
+      <div class="gallery-grid" style="margin-top: 1rem;">
+        <figure class="gallery-item">
+          <img
+            src="IMG_20261208_102519_217.jpg"
+            alt="Completed Minecraft Jukebox box exterior on desk"
+            data-lightbox="Completed Minecraft Jukebox showing the hand-colored laser-etched pixel grid, poked acoustic vent holes, and black tape edge reinforcement."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Final Enclosure Exterior</strong>
+            6.5&Prime; &times; 6.5&Prime; cardboard cube with etched pixel grid and sound vents.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img
+            src="IMG_20261208_102520_751.jpg"
+            alt="Internal cardboard prop holding the MFRC522 RFID reader and IR sensor inside box"
+            data-lightbox="Interior view showing Ethan and Mary's cardboard prop positioning the MFRC522 RFID reader and IR sensor directly beneath the top disc slot, with the breadboard seated below."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Installed Electronics &amp; RFID Prop</strong>
+            Ethan and Mary's cardboard mount holding the RFID and IR modules above the breadboard.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img
+            src="PXL_20261208_031412919.jpg"
+            alt="Portable battery bank taped inside the bottom of the enclosure"
+            data-lightbox="Portable battery bank secured to the bottom floor of the enclosure with a routed micro-USB cable and bottom switch cutout."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Internal Battery Mounting</strong>
+            Power bank secured at the base with an external bottom power-button cutout.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img
+            src="PXL_20261208_031416012.jpg"
+            alt="Laser-cut cardboard enclosure side panel with castle-shaped joints and acoustic holes"
+            data-lightbox="Laser-cut cardboard enclosure showing the castle-shaped interlocking top edges, etched pixel grid, and poked acoustic vent clusters."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Castle Edges &amp; Acoustic Vents</strong>
+            Interlocking laser-cut tabs and poked sound holes across the cardboard walls.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img
+            src="PXL_20261208_031408609.jpg"
+            alt="Hand-coloring the pixel grid on the cardboard jukebox"
+            data-lightbox="Coloring individual laser-etched squares with brown art markers to replicate the Minecraft jukebox texture."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Pixel-Art Finishing</strong>
+            Coloring the laser-etched square grid by hand with markers.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img
+            src="PXL_20261208_033339716.jpg"
+            alt="Team assembling the top disc-slot lid in the makerspace"
+            data-lightbox="Final makerspace assembly aligning and securing the slotted top panel over the internal electronics."
+          />
+          <figcaption class="gallery-caption">
+            <strong>Team Assembly</strong>
+            Fitting the slotted lid over the sensor prop and reinforcing the seams.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Working Project Demos -->
+      <div id="demos" style="scroll-margin-top: 4.75rem;">
+        <h3 class="subsection-title">3. Working Project Demonstrations</h3>
+        <p>
+          Both clips show the completed enclosure running untethered off the internal battery pack. Turn audio on to hear the 3-note melodies and instant track switching when flipping a disc.
+        </p>
+
+        <div class="grid-2" style="margin-top: 1rem;">
+          <div class="video-card">
+            <div class="video-embed-wrap">
+              <iframe
+                src="https://www.youtube.com/embed/M1QX9x2uOz8"
+                title="Minecraft JukeBox Multi-Disc Demonstration"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-info">
+              <h3>Multi-Disc Playback Demonstration</h3>
+              <p style="margin-bottom: 0; font-size: 0.88rem;">
+                Cycles through both sides of the white and black discs, demonstrating track start, orientation flip detection, 3-note melodies, and clean playback stop upon removal.
+              </p>
+              <a class="yt-link" href="https://youtube.com/shorts/M1QX9x2uOz8" target="_blank" rel="noopener noreferrer">Watch on YouTube &rarr;</a>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <video controls playsinline preload="metadata">
+              <source src="VID_20261208_102442_693.mp4" type="video/mp4" />
+              Your browser does not support embedded MP4 playback.
+            </video>
+            <div class="video-info">
+              <h3>Close-Up Top-Slot Flip Test</h3>
+              <p style="margin-bottom: 0; font-size: 0.88rem;">
+                Close-up view of a black 3D-printed disc inserted into the top slot, pulled out, flipped 180&deg;, and reinserted to immediately trigger the second song on the same RFID tag.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- AI Disclaimer -->
     <section id="ai-disclaimer">
       <div class="ai-notice">
@@ -2059,7 +2194,7 @@ if __name__ == "__main__":
         </p>
         <ul class="ai-list">
           <li>
-            <strong>Portfolio Website (<code>index.html</code>):</strong> The HTML, CSS, and JavaScript for this GitHub Pages portfolio were generated by AI using our team's design notebook, source code, photos, and demo videos.
+            <strong>Portfolio Website (<code>index.html</code>):</strong> The HTML, CSS, and JavaScript for this GitHub Pages portfolio were generated by AI using our team's design notebook, sketches, source code, photos, and demo videos.
           </li>
           <li>
             <strong>Desktop MIDI Parser (<code>MIDI_Parser.py</code>):</strong> The Python script that converts multi-track MIDI files into 3-note <code>.txt</code> and 7-byte <code>.bin</code> tables was generated by AI.
